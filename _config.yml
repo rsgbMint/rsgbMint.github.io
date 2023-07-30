@@ -10,7 +10,7 @@ baseurl: ""
 # The language of the webpage › http://www.lingoes.net/en/translator/langcode.htm
 # If it has the same name as one of the files in folder `_data/locales`, the layout language will also be changed,
 # otherwise, the layout language will use the default value of 'en'.
-lang: en
+lang: es
 
 # Change to your timezone › http://www.timezoneconverter.com/cgi-bin/findzone/findzone
 timezone: Asia/Shanghai
@@ -20,7 +20,8 @@ timezone: Asia/Shanghai
 
 title: s4ndro # the main title
 
-tagline: Bienvenido, soy Roly Sandro Gutierrez Benito # it will display as the sub-title
+tagline: Bienvenido, soy Roly Sandro Gutierrez Benito. Estudio Ing.
+  Electrónica en la UNSAAC. Tengo conocimientos en # it will display as the sub-title
 
 description: >- # used by seo meta and the atom feed
   A minimal, responsive and feature-rich Jekyll theme for technical writing.
