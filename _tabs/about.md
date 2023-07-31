@@ -30,6 +30,6 @@ en lo que necesites. ¡Espero poder colaborar contigo pronto!
 - Número de celular: <a href="https://api.whatsapp.com/send?phone=51936487032">+51 936-487-032</a>
 
 <figure style="text-align: center">
-    <img src="../assets/img/about-images/qr-code.png" alt="+51 936-487-032" width="150" height="150">
+    <img src="../qr-code.png" alt="+51 936-487-032" width="150" height="150">
     <figcaption>Código QR de mi número de Yape</figcaption>
 </figure>
