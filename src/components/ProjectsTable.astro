@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { LEVELS } from '../config';
+import { year } from '../lib/projects';
+interface Props {
+  items: { entry: CollectionEntry<'proyectos'>; ref: string }[];
+  caption?: string;
+  note?: string;
+  more?: { href: string; label: string };
+}
+const { items, caption = 'Proyectos', note, more } = Astro.props;
+---
+
+<table class="dt">
+  <caption>{caption}{note && <span class="note">{note}</span>}{more && <a href={more.href}>{more.label}</a>}</caption>
+  <thead><tr><th>Ref.</th><th>Proyecto</th><th>Nivel</th><th>HDL</th><th>FPGA</th><th>Año</th></tr></thead>
+  <tbody>
+    {items.map(({ entry: p, ref }) => (
+      <tr class:list={{ draft: p.data.draft }} data-level={p.data.level}>
+        <td class="m">{ref}</td>
+        <td>
+          <a class="t" href={`/proyectos/${p.id}/`}>{p.data.title}</a>
+          {p.data.stamp && <span class="stamp">{p.data.stamp}</span>}
+          {p.data.draft && <span class="stamp">BORRADOR</span>}
+          <span class="d">{p.data.description}</span>
+        </td>
+        <td data-l="Nivel"><span class="lvl" title={p.data.level}>{[1, 2, 3].map((n) => <i class:list={{ on: n <= LEVELS[p.data.level] }} />)}</span></td>
+        <td class="m" data-l="HDL">{p.data.hdl ?? '—'}</td>
+        <td class="m" data-l="FPGA">{p.data.fpga ?? '—'}</td>
+        <td class="m" data-l="Año">{year(p.data.date)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

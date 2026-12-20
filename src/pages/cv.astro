@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SocialButtons from '../components/SocialButtons.astro';
+import ProjectsTable from '../components/ProjectsTable.astro';
+import ProductsTable from '../components/ProductsTable.astro';
+import AwardsTable from '../components/AwardsTable.astro';
+import PubsTable from '../components/PubsTable.astro';
+import { PROFILE, ABOUT, TIMELINE, SOCIAL } from '../config';
+import { getProjects } from '../lib/projects';
+import photo from '../assets/perfil.jpg';
+
+const projects = await getProjects();
+const productos = await getCollection('productos');
+const premios = (await getCollection('reconocimientos')).sort((a, b) => b.data.year - a.data.year);
+const pubs = (await getCollection('publicaciones')).sort((a, b) => b.data.year - a.data.year);
+const links = SOCIAL.filter((s) => s.id !== 'cv');
+---
+
+<Base title="CV" description={`Currículum de ${PROFILE.name}.`}>
+  <PageHead title="Currículum" section="CV" note="también en papel">
+    <div class="actions no-print"><button class="btn primary" onclick="window.print()">Imprimir / guardar PDF</button></div>
+  </PageHead>
+
+  <section class="cvhead">
+    <Image src={photo} alt={PROFILE.name} width={240} height={288} class="ph" />
+    <div>
+      <h2 class="nm">{PROFILE.name}</h2>
+      <p class="muted it">{PROFILE.kicker} · {PROFILE.location}</p>
+      <ul class="contact mono">
+        {links.map((s) => <li><span class="muted">{s.label}:</span> <a href={s.url}>{s.url.replace(/^mailto:|^https?:\/\/(www\.)?/, '')}</a></li>)}
+      </ul>
+      <div class="no-print"><SocialButtons note={false} /></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div><h2 class="rule">Perfil</h2>{ABOUT.paragraphs.map((p) => <p set:html={p} />)}</div>
+    <div><h2 class="rule">Competencias</h2><ul class="feat">{ABOUT.features.map((f) => <li set:html={f} />)}</ul></div>
+  </section>
+
+  <section class="sec">
+    <h2 class="rule">Trayectoria</h2>
+    <ol class="tl">
+      {TIMELINE.map((t) => (
+        <li><span class="label">{t.period}</span><b>{t.title}</b> — {t.org}<span class="muted d">{t.text}</span></li>
+      ))}
+    </ol>
+  </section>
+
+  {projects.length > 0 && <section class="sec"><ProjectsTable items={projects} caption="Proyectos" /></section>}
+  <section class="sec"><ProductsTable items={productos} /></section>
+  {premios.length > 0 && <section class="sec"><AwardsTable items={premios} /></section>}
+  {pubs.length > 0 && <section class="sec"><PubsTable items={pubs} /></section>}
+</Base>
+
+<style>
+  .actions { margin-top: 16px; }
+  .cvhead { display: grid; grid-template-columns: 120px 1fr; gap: 26px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--ink); }
+  .cvhead :global(.ph) { width: 120px; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 12%; border: 1px solid var(--ink); padding: 4px; background: #fff; filter: grayscale(1); }
+  .nm { font-size: 30px; margin: 0; }
+  .it { font-style: italic; margin: 2px 0 10px; }
+  .contact { list-style: none; padding: 0; margin: 0 0 12px; font-size: 13px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 20px; }
+  .contact a { text-decoration: none; }
+  .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; padding: 30px 0; border-bottom: 1px solid var(--ink); }
+  .tl { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--ink); }
+  .tl li { position: relative; padding: 0 0 18px 22px; }
+  .tl li::before { content: ''; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; background: var(--spot); border: 2px solid var(--ink); }
+  .tl .label { display: block; }
+  .tl .d { display: block; }
+  @media (max-width: 760px) {
+    .cvhead { grid-template-columns: 90px 1fr; gap: 16px; }
+    .cvhead :global(.ph) { width: 90px; }
+    .nm { font-size: 22px; }
+    .contact { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; gap: 26px; }
+  }
+  @media print {
+    .grid { grid-template-columns: 1.1fr 1fr; }
+    .contact a { color: var(--ink); }
+  }
+</style>

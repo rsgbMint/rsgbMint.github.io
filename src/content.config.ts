@@ -1,7 +1,10 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { z } from 'astro/zod';
-import { glob } from 'astro/loaders';
+import { glob, file } from 'astro/loaders';
 
+const level = z.enum(['basico', 'intermedio', 'avanzado']);
+
+/** Proyectos: trabajos importantes, contados como caso (problema → arquitectura → resultados). */
 const proyectos = defineCollection({
   loader: glob({ pattern: '**/index.{md,mdx}', base: './src/content/proyectos' }),
   schema: ({ image }) =>
@@ -9,19 +12,81 @@ const proyectos = defineCollection({
       title: z.string(),
       description: z.string(),
       date: z.coerce.date(),
-      level: z.enum(['basico', 'intermedio', 'avanzado']),
+      level,
       category: z.string(),
+      hdl: z.string().optional(),
+      fpga: z.string().optional(),
+      toolchain: z.array(z.string()).default([]),
+      tags: z.array(z.string()).default([]),
+      cover: image().optional(),
+      repo: z.string().optional(),
+      demo: z.string().optional(),
+      stamp: z.string().optional(), // sello en la tabla, p. ej. "FINANCIADO", "1.er PUESTO"
+      featured: z.boolean().default(false),
+      draft: z.boolean().default(false), // visible en `npm run dev`, oculto al publicar
+    }),
+});
+
+/** Apuntes: tutoriales cortos (MUX, divisor, flip-flops…). */
+const apuntes = defineCollection({
+  loader: glob({ pattern: '**/index.{md,mdx}', base: './src/content/apuntes' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      date: z.coerce.date(),
+      category: z.string(),
+      level: level.default('basico'),
+      hdl: z.string().optional(),
+      language: z.string().optional(), // compatibilidad con apuntes antiguos
       tags: z.array(z.string()).default([]),
       tools: z.array(z.string()).default([]),
-      board: z.string().optional(),
-      language: z.string().optional(),
       cover: image().optional(),
-      repo: z.string().url().optional(),
-      demo: z.string().url().optional(),
       featured: z.boolean().default(false),
-      // Los borradores se ven en `npm run dev` pero NO se publican
       draft: z.boolean().default(false),
     }),
 });
 
-export const collections = { proyectos };
+/** Productos: placas y desarrollos propios (src/data/productos.yaml). */
+const productos = defineCollection({
+  loader: file('./src/data/productos.yaml'),
+  schema: z.object({
+    name: z.string(),
+    fpga: z.string(),
+    luts: z.number(),
+    features: z.string(),
+    level: z.string().optional(),
+    url: z.string(),
+  }),
+});
+
+/** Publicaciones (src/data/publicaciones.yaml). */
+const publicaciones = defineCollection({
+  loader: file('./src/data/publicaciones.yaml'),
+  schema: z.object({
+    title: z.string(),
+    authors: z.string(),
+    venue: z.string(),
+    year: z.number(),
+    type: z.enum(['artículo', 'congreso', 'tesis', 'póster', 'otro']).default('congreso'),
+    doi: z.string().optional(),
+    url: z.string().optional(),
+    pdf: z.string().optional(),
+  }),
+});
+
+/** Reconocimientos: concursos, fondos, becas (src/data/reconocimientos.yaml). */
+const reconocimientos = defineCollection({
+  loader: file('./src/data/reconocimientos.yaml'),
+  schema: z.object({
+    year: z.number(),
+    title: z.string(),
+    org: z.string(),
+    type: z.enum(['premio', 'financiamiento', 'beca', 'mención', 'otro']),
+    result: z.string().optional(), // "1.er puesto", "S/ 50 000", …
+    project: reference('proyectos').optional(),
+    url: z.string().optional(),
+  }),
+});
+
+export const collections = { proyectos, apuntes, productos, publicaciones, reconocimientos };

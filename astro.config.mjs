@@ -10,7 +10,7 @@ export default defineConfig({
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex],
     shikiConfig: {
-      themes: { light: 'github-light', dark: 'github-dark-dimmed' },
+      theme: 'github-light',
     },
   },
 });

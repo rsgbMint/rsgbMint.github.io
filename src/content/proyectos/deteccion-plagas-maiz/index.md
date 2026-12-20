@@ -4,9 +4,10 @@ description: Sistema de procesamiento de imágenes sobre FPGA que calcula índic
 date: 2023-07-09
 level: avanzado
 category: Procesamiento de imágenes
-language: VHDL
+hdl: VHDL
+fpga: Por definir
 tags: [VHDL, NDVI, Visión, Agricultura]
-tools: [Vivado]
+toolchain: [Vivado]
 featured: true
 draft: true # ← cambia a false cuando completes el contenido
 ---

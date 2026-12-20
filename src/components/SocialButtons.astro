@@ -1,0 +1,38 @@
+---
+// Redes como botones con ícono (se usa en móvil y en el CV).
+import Icon from './Icon.astro';
+import { SOCIAL, PROFILE } from '../config';
+interface Props { note?: boolean; exclude?: string[] }
+const { note = true, exclude = ['cv'] } = Astro.props;
+const items = SOCIAL.filter((s) => !exclude.includes(s.id));
+---
+
+<div class="social">
+  {note && <span class="note">así me encuentras en mis redes <span class="arr"></span></span>}
+  <a class="handle" href={SOCIAL[0]?.url}>@{PROFILE.handle}</a>
+  <div class="icons">
+    {items.map((s) => (
+      <a href={s.url} aria-label={s.label} title={s.label} target={s.url.startsWith('http') ? '_blank' : undefined} rel="noopener">
+        <Icon name={s.id} size={17} />
+      </a>
+    ))}
+  </div>
+</div>
+
+<style>
+  .social { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+  .note { font-size: 23px; transform: rotate(-2deg); }
+  .arr::after { content: '→'; }
+  .handle { font-family: var(--mono); font-size: 17px; font-weight: 600; color: var(--spot); text-decoration: none; }
+  .icons { display: flex; gap: 6px; }
+  .icons a {
+    width: 38px; height: 38px; display: grid; place-items: center; color: var(--ink);
+    border: 1.5px solid var(--ink); background: var(--paper); box-shadow: 2px 2px 0 var(--ink); transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .icons a:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); color: var(--spot); }
+  @media (max-width: 760px) {
+    .note { width: 100%; order: -1; font-size: 21px; }
+    .arr::after { content: '↓'; }
+    .icons a { width: 42px; height: 42px; }
+  }
+</style>

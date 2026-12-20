@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { items: CollectionEntry<'publicaciones'>[]; more?: { href: string; label: string } }
+const { items, more } = Astro.props;
+---
+
+<table class="dt">
+  <caption>Publicaciones{more && <a href={more.href}>{more.label}</a>}</caption>
+  <thead><tr><th>Año</th><th>Título y autores</th><th>Publicado en</th><th>Tipo</th><th>Enlaces</th></tr></thead>
+  <tbody>
+    {items.map(({ data: p }) => (
+      <tr>
+        <td class="m">{p.year}</td>
+        <td><b>{p.title}</b><span class="d">{p.authors}</span></td>
+        <td data-l="En"><i>{p.venue}</i></td>
+        <td class="m" data-l="Tipo">{p.type.toUpperCase()}</td>
+        <td class="m" data-l="Enlaces">
+          {p.doi && <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">DOI</a>}
+          {p.url && <> · <a href={p.url} target="_blank" rel="noopener">web</a></>}
+          {p.pdf && <> · <a href={p.pdf}>PDF</a></>}
+          {!p.doi && !p.url && !p.pdf && '—'}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

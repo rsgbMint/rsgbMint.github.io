@@ -1,0 +1,33 @@
+# Placas de desarrollo FPGAeduDesign.
+# Para agregar un producto, copia un bloque y cambia los datos.
+- id: kallpax-core-20k
+  name: Kallpax Core-20k
+  fpga: Gowin GW2AR-18
+  luts: 20736
+  features: HDMI 1080p, cámara DVP, audio estéreo 24 bit, Ethernet 10/100
+  level: Avanzado
+  url: https://www.fpgaedudesign.com/#placas
+
+- id: explorer-edge-9k
+  name: Explorer Edge-9k
+  fpga: Gowin GW1NR-9C
+  luts: 8640
+  features: HDMI, cámara DVP, ADC, USB-C
+  level: Intermedio
+  url: https://www.fpgaedudesign.com/#placas
+
+- id: explorer-neo-5k
+  name: Explorer Neo-5k
+  fpga: Gowin GW1NSR-4C
+  luts: 4608
+  features: DSP, UART, LEDs RGB, USB-C
+  level: Intermedio
+  url: https://www.fpgaedudesign.com/#placas
+
+- id: explorer-lite-1k
+  name: Explorer Lite-1k
+  fpga: Gowin GW1NZ-1
+  luts: 1152
+  features: LEDs, displays, PMOD ×2, USB-C
+  level: Inicial
+  url: https://www.fpgaedudesign.com/#placas

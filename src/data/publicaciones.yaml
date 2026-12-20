@@ -1,0 +1,13 @@
+# Tus artículos, ponencias y tesis. Mientras la lista esté vacía ([]),
+# la página muestra "en preparación" y la portada oculta la tabla.
+#
+# Ejemplo (borra el [] y quita los # de las líneas):
+# - id: ndvi-fpga-2025
+#   title: Cálculo de NDVI en tiempo real sobre FPGA de bajo costo
+#   authors: R. S. Gutierrez Benito, A. Coautor
+#   venue: Congreso Internacional de Ingeniería Electrónica (INTERCON)
+#   year: 2025
+#   type: congreso          # artículo | congreso | tesis | póster | otro
+#   doi: 10.1109/XXXX.2025.0000000
+#   pdf: /pdf/ndvi-fpga-2025.pdf
+[]

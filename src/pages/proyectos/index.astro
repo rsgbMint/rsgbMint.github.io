@@ -1,66 +1,54 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import { LEVELS } from '../../config';
+import PageHead from '../../components/PageHead.astro';
+import ProjectsTable from '../../components/ProjectsTable.astro';
+import { LEVEL_LABEL } from '../../config';
 import { getProjects } from '../../lib/projects';
 
 const projects = await getProjects();
-const filters = [{ key: 'todos', label: 'Todos' }, ...Object.entries(LEVELS).map(([key, v]) => ({ key, label: v.label }))];
+const filters = [['todos', 'Todos'], ...Object.entries(LEVEL_LABEL)];
 ---
 
-<Base title="Proyectos" description="Proyectos de diseño digital con FPGA: desde circuitos básicos hasta sistemas avanzados.">
-  <section class="section">
-    <div class="container">
-      <span class="eyebrow">// Portafolio</span>
-      <h1>Proyectos</h1>
-      <p class="muted intro">
-        Una selección de mis diseños en FPGA, ordenados del más reciente al más antiguo. Cada proyecto incluye la
-        explicación teórica, el código HDL y los resultados de simulación o implementación.
-      </p>
+<Base title="Proyectos" description="Proyectos de diseño digital con FPGA: problema, arquitectura, implementación y resultados.">
+  <PageHead title="Proyectos" note="los que más me costaron" intro="Trabajos completos contados como caso: el problema, la arquitectura, la implementación en FPGA y los resultados." />
 
+  {projects.length > 0 ? (
+    <section class="sec">
       <div class="filters" role="group" aria-label="Filtrar por nivel">
-        {filters.map((f, i) => (
-          <button class="filter" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
-        ))}
+        <span class="label">Filtrar:</span>
+        {filters.map(([k, l], i) => <button class="btn f" data-f={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
       </div>
-
-      <div class="cards" id="cards">
-        {projects.map((p) => <ProjectCard project={p} />)}
-      </div>
-      <p id="empty" class="muted" hidden>No hay proyectos en este nivel todavía.</p>
-    </div>
-  </section>
+      <ProjectsTable items={projects} caption="Índice de proyectos" />
+      <p class="empty" id="none" hidden>No hay proyectos en este nivel todavía.</p>
+    </section>
+  ) : (
+    <section class="sec">
+      <div class="empty"><span class="note">en el banco de pruebas…</span>Estoy documentando mis proyectos. Mientras tanto, revisa los <a href="/apuntes/">apuntes</a>.</div>
+    </section>
+  )}
 </Base>
 
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
-  const cards = document.querySelectorAll<HTMLElement>('#cards [data-level]');
-  const empty = document.getElementById('empty')!;
-  buttons.forEach((btn) =>
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.filter;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      let visible = 0;
-      cards.forEach((c) => {
-        const show = f === 'todos' || c.dataset.level === f;
-        c.hidden = !show;
-        if (show) visible++;
+  const btns = document.querySelectorAll<HTMLButtonElement>('.f');
+  const rows = document.querySelectorAll<HTMLTableRowElement>('tr[data-level]');
+  const none = document.getElementById('none');
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      let n = 0;
+      rows.forEach((r) => {
+        const show = b.dataset.f === 'todos' || r.dataset.level === b.dataset.f;
+        r.hidden = !show;
+        if (show) n++;
       });
-      empty.hidden = visible > 0;
+      if (none) none.hidden = n > 0;
     }),
   );
 </script>
 
 <style>
-  h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
-  .intro { max-width: 65ch; font-size: 1.08rem; }
-  .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 2rem 0; }
-  .filter {
-    font: 500 0.88rem var(--font); color: var(--muted); cursor: pointer;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 1rem;
-  }
-  .filter:hover { color: var(--text); }
-  .filter[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem; }
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 26px; }
+  .f { font-size: 12px; padding: 6px 12px; }
+  .f[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
   [hidden] { display: none !important; }
 </style>

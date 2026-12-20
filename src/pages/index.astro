@@ -1,167 +1,101 @@
 ---
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import Social from '../components/Social.astro';
-import { PROFILE, COMPANY, SKILLS } from '../config';
-import { getProjects } from '../lib/projects';
-import photo from '../assets/roly.jpg';
+import Chip from '../components/Chip.astro';
+import SocialButtons from '../components/SocialButtons.astro';
+import ProjectsTable from '../components/ProjectsTable.astro';
+import ApuntesTable from '../components/ApuntesTable.astro';
+import ProductsTable from '../components/ProductsTable.astro';
+import AwardsTable from '../components/AwardsTable.astro';
+import PubsTable from '../components/PubsTable.astro';
+import { PROFILE, ABOUT } from '../config';
+import { getProjects, getApuntes } from '../lib/projects';
+import photo from '../assets/perfil.jpg';
 
 const projects = await getProjects();
-const featured = (projects.filter((p) => p.data.featured).length ? projects.filter((p) => p.data.featured) : projects).slice(0, 3);
-const tools = new Set(projects.flatMap((p) => p.data.tools));
-const stats = [
-  { n: projects.length, label: 'proyectos documentados' },
-  { n: SKILLS[0].items.length, label: 'lenguajes HDL' },
-  { n: tools.size || SKILLS[1].items.length, label: 'herramientas EDA' },
-];
+const featured = projects.filter((p) => p.entry.data.featured);
+const shownProjects = (featured.length ? featured : projects).slice(0, 4);
+const apuntes = (await getApuntes()).slice(0, 4);
+const productos = await getCollection('productos');
+const premios = (await getCollection('reconocimientos')).sort((a, b) => b.data.year - a.data.year).slice(0, 4);
+const pubs = (await getCollection('publicaciones')).sort((a, b) => b.data.year - a.data.year).slice(0, 4);
 ---
 
 <Base>
-  <!-- HERO -->
-  <section class="hero grid-bg">
-    <div class="container hero-inner">
-      <div class="hero-text">
-        {PROFILE.available && <span class="status"><i></i> Disponible para proyectos y colaboraciones</span>}
-        <h1>Hola, soy <span class="hl">{PROFILE.shortName}</span>.</h1>
-        <p class="role">{PROFILE.role}</p>
-        <p class="lead muted">{PROFILE.headline}</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="/proyectos/">Ver proyectos
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </a>
-          <a class="btn" href="#contacto">Contactar</a>
-          {PROFILE.cv && <a class="btn" href={PROFILE.cv} download>Descargar CV</a>}
-        </div>
-        <Social />
-      </div>
-      <div class="hero-photo">
-        <div class="chip-frame">
-          <Image src={photo} alt={PROFILE.name} width={420} height={510} loading="eager" />
-        </div>
-        <div class="code-badge">
-          <span class="k">entity</span> roly <span class="k">is</span><br />
-          &nbsp;&nbsp;port(idea : <span class="k">in</span> std_logic;<br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hw &nbsp;&nbsp;: <span class="k">out</span> std_logic);
-        </div>
+  <header class="ficha">
+    <figure class="photo">
+      <span class="tape"></span>
+      <Image src={photo} alt={PROFILE.name} width={340} height={408} loading="eager" />
+      <figcaption>{PROFILE.photoCaption}</figcaption>
+    </figure>
+    <div class="who">
+      <div class="label kicker">{PROFILE.kicker}</div>
+      <h1 class="name">{PROFILE.name}<span class="dot">.</span></h1>
+      <p class="tagline">{PROFILE.tagline}</p>
+      <div class="social-m"><SocialButtons /></div>
+    </div>
+    <aside class="side"><Chip /></aside>
+  </header>
+  <div class="roles">{PROFILE.roles.join(' · ')}</div>
+
+  <section class="grid">
+    <div>
+      <h2 class="rule">Descripción general</h2>
+      {ABOUT.paragraphs.map((p) => <p set:html={p} />)}
+      <div class="btns">
+        <a class="btn primary" href="/proyectos/">Ver proyectos →</a>
+        <a class="btn" href="/cv/">Ver CV</a>
       </div>
     </div>
-    <div class="container">
-      <ul class="stats">
-        {stats.map((s) => <li><strong>{s.n}</strong><span>{s.label}</span></li>)}
-      </ul>
+    <div>
+      <h2 class="rule">Características <span class="note">{ABOUT.featuresNote}</span></h2>
+      <ul class="feat">{ABOUT.features.map((f) => <li set:html={f} />)}</ul>
     </div>
   </section>
 
-  <!-- PROYECTOS DESTACADOS -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">// Portafolio</span>
-          <h2>Proyectos destacados</h2>
-        </div>
-        <a href="/proyectos/">Ver todos los proyectos →</a>
-      </div>
-      <div class="cards">
-        {featured.map((p) => <ProjectCard project={p} />)}
-      </div>
-    </div>
-  </section>
-
-  <!-- HABILIDADES -->
-  <section class="section alt">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">// Stack técnico</span>
-          <h2>Herramientas y tecnologías</h2>
-        </div>
-      </div>
-      <div class="skills">
-        {SKILLS.map((s) => (
-          <div class="card skill">
-            <h3>{s.group}</h3>
-            <div class="chips">{s.items.map((i) => <span class="chip">{i}</span>)}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- EMPRESA -->
-  <section class="section">
-    <div class="container">
-      <div class="card company grid-bg">
-        <div>
-          <span class="eyebrow">// Emprendimiento</span>
-          <h2>{COMPANY.name}</h2>
-          <p class="muted">{COMPANY.pitch}</p>
-        </div>
-        <a class="btn btn-primary" href={COMPANY.url} target="_blank" rel="noopener">Visitar {COMPANY.name} ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACTO -->
-  <section class="section alt" id="contacto">
-    <div class="container contact">
-      <span class="eyebrow">// Contacto</span>
-      <h2>¿Tienes un proyecto con FPGA en mente?</h2>
-      <p class="muted">Asesorías, desarrollo de prototipos, capacitaciones o colaboración en investigación. Escríbeme y conversemos.</p>
-      <div class="cta center">
-        {PROFILE.email && <a class="btn btn-primary" href={`mailto:${PROFILE.email}`}>Enviar un correo</a>}
-        {PROFILE.whatsapp && <a class="btn" href={`https://wa.me/${PROFILE.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>}
-      </div>
-    </div>
-  </section>
+  {shownProjects.length > 0 && (
+    <section class="sec"><ProjectsTable items={shownProjects} caption="Proyectos seleccionados" note="los que más me costaron" more={{ href: '/proyectos/', label: 'todos →' }} /></section>
+  )}
+  <section class="sec"><ProductsTable items={productos} note="hechas en Cusco" /></section>
+  {premios.length > 0 && <section class="sec"><AwardsTable items={premios} more={{ href: '/reconocimientos/', label: 'todos →' }} /></section>}
+  {pubs.length > 0 && <section class="sec"><PubsTable items={pubs} more={{ href: '/publicaciones/', label: 'todas →' }} /></section>}
+  {apuntes.length > 0 && (
+    <section class="sec"><ApuntesTable items={apuntes} caption="Apuntes recientes" note="para aprender desde cero" more={{ href: '/apuntes/', label: 'todos →' }} /></section>
+  )}
 </Base>
 
 <style>
-  .hero { padding: 4.5rem 0 3rem; border-bottom: 1px solid var(--border); position: relative; }
-  .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 70% at 75% 30%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); }
-  .hero-inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; position: relative; z-index: 1; }
-  .status { display: inline-flex; align-items: center; gap: 0.5rem; font: 500 0.8rem var(--mono); color: var(--lvl-1); border: 1px solid color-mix(in srgb, var(--lvl-1) 35%, transparent); background: color-mix(in srgb, var(--lvl-1) 8%, transparent); padding: 0.3rem 0.8rem; border-radius: 999px; margin-bottom: 1.4rem; }
-  .status i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
-  @keyframes pulse { 50% { opacity: 0.3; } }
-  h1 { font-size: clamp(2.4rem, 5.5vw, 3.8rem); margin-bottom: 0.3em; }
-  .hl { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .role { font: 600 1.05rem var(--mono); color: var(--text); margin-bottom: 1rem; }
-  .lead { font-size: 1.12rem; max-width: 56ch; }
-  .cta { display: flex; gap: 0.7rem; flex-wrap: wrap; margin: 1.8rem 0 1.6rem; }
-  .cta.center { justify-content: center; }
+  .ficha { display: grid; grid-template-columns: 150px 1fr auto; gap: 30px; align-items: center; padding: 36px 0 26px; border-bottom: 1px solid var(--ink); }
+  .photo { margin: 0; background: #fff; padding: 6px 6px 8px; border: 1px solid var(--ink); transform: rotate(-2deg); box-shadow: 0 10px 22px -14px #0007; position: relative; }
+  .photo img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 12%; filter: grayscale(1) contrast(1.05) sepia(0.12); }
+  .photo figcaption { font-family: var(--mono); font-size: 10px; margin-top: 5px; color: var(--grey); line-height: 1.4; }
+  .tape { position: absolute; width: 70px; height: 20px; background: #e9dcb4cc; top: -10px; left: 50%; transform: translateX(-50%) rotate(4deg); z-index: 1; }
+  .name { margin: 6px 0 4px; font-weight: 700; line-height: 1.08; letter-spacing: -0.01em; white-space: nowrap; font-size: 36px; }
+  .name .dot { color: var(--spot); }
+  .tagline { margin: 0; font-style: italic; font-size: 21px; color: var(--grey); }
+  .social-m { display: none; margin-top: 14px; }
+  .roles { font-family: var(--mono); font-size: 13px; padding: 10px 0; border-bottom: 1px solid var(--ink); letter-spacing: 0.04em; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; padding: 30px 0 36px; border-bottom: 1px solid var(--ink); }
+  .grid + .sec { border-top: none; }
 
-  .hero-photo { position: relative; justify-self: center; }
-  .chip-frame { padding: 10px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); position: relative; }
-  .chip-frame::before { content: ''; position: absolute; inset: -14px; border: 2px dashed color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 30px; }
-  .chip-frame img { border-radius: 14px; width: 320px; aspect-ratio: 42 / 51; object-fit: cover; }
-  .code-badge { position: absolute; left: -70px; bottom: 26px; font: 0.75rem/1.5 var(--mono); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.9rem; box-shadow: 0 10px 30px -10px rgba(0,0,0,.5); color: var(--muted); }
-  .code-badge .k { color: var(--accent); }
-
-  .stats { list-style: none; padding: 0; margin: 3.5rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; position: relative; z-index: 1; }
-  .stats li { border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); padding: 1.1rem 1.3rem; display: flex; align-items: baseline; gap: 0.7rem; }
-  .stats strong { font: 700 2rem var(--mono); color: var(--accent); }
-  .stats span { color: var(--muted); font-size: 0.92rem; }
-
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem; }
-  .alt { background: var(--bg-2); border-block: 1px solid var(--border); }
-  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
-  .skill { padding: 1.3rem; }
-  .skill h3 { font-size: 1rem; margin-bottom: 0.9rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-
-  .company { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 2.5rem; flex-wrap: wrap; }
-  .company > div { max-width: 60ch; }
-  .company p { margin: 0; }
-
-  .contact { text-align: center; max-width: 640px; }
-  .contact h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
-
-  @media (max-width: 860px) {
-    .hero-inner { grid-template-columns: 1fr; }
-    .hero-photo { order: -1; }
-    .chip-frame img { width: 220px; }
-    .code-badge { display: none; }
-    .stats { grid-template-columns: 1fr; }
+  /* Pantallas medianas: el chip no cabe junto al nombre → redes con íconos */
+  @media (max-width: 1100px) {
+    .ficha { grid-template-columns: 150px 1fr; }
+    .side { display: none; }
+    .social-m { display: block; }
+    .name { font-size: min(4.2vw, 44px); }
+  }
+  @media (max-width: 760px) {
+    .ficha { grid-template-columns: 96px 1fr; gap: 10px 16px; padding: 26px 0 20px; align-items: start; }
+    .photo { padding: 4px 4px 5px; }
+    .photo figcaption { display: none; }
+    .tape { width: 46px; height: 14px; top: -7px; }
+    .who { display: contents; }
+    .kicker { grid-column: 2; grid-row: 1; align-self: center; font-size: 11px; line-height: 1.5; }
+    .name { grid-column: 1 / -1; font-size: min(7.1vw, 40px); margin: 12px 0 0; }
+    .tagline { grid-column: 1 / -1; font-size: 17px; }
+    .social-m { grid-column: 1 / -1; margin-top: 8px; }
+    .grid { grid-template-columns: 1fr; gap: 28px; }
   }
 </style>

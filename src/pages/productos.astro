@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ProductsTable from '../components/ProductsTable.astro';
+import { COMPANY } from '../config';
+
+const productos = await getCollection('productos');
+---
+
+<Base title="Productos" description={`Placas de desarrollo FPGA diseñadas en Cusco para ${COMPANY.name}.`}>
+  <PageHead title="Productos" note="hechas en Cusco" intro={`Placas de desarrollo FPGA que diseñé para ${COMPANY.name}, pensadas para aprender diseño digital con herramientas abiertas.`} />
+  <section class="sec">
+    <ProductsTable items={productos} />
+    <p class="muted foot">Precios, disponibilidad y detalles de cada placa en <a href={COMPANY.boardsUrl} target="_blank" rel="noopener">{COMPANY.name} ↗</a>.</p>
+  </section>
+</Base>
+
+<style>
+  .foot { margin-top: 18px; font-size: 15px; }
+  .foot a { color: var(--spot); }
+</style>

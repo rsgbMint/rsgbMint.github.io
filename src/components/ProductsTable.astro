@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { COMPANY } from '../config';
+interface Props { items: CollectionEntry<'productos'>[]; note?: string }
+const { items: raw, note } = Astro.props;
+const items = [...raw].sort((a, b) => b.data.luts - a.data.luts); // de la más grande a la más pequeña
+const fmt = (n: number) => n.toLocaleString('es-PE').replace(/,/g, ' ');
+---
+
+<table class="dt">
+  <caption>Productos — placas {COMPANY.name}{note && <span class="note">{note}</span>}<a href={COMPANY.boardsUrl} target="_blank" rel="noopener">ver en {COMPANY.name} ↗</a></caption>
+  <thead><tr><th>Modelo</th><th>FPGA</th><th>LUTs</th><th>Periféricos destacados</th><th>Nivel</th></tr></thead>
+  <tbody>
+    {items.map(({ data: p }) => (
+      <tr>
+        <td><a class="t" href={p.url} target="_blank" rel="noopener">{p.name}</a></td>
+        <td class="m" data-l="FPGA">{p.fpga}</td>
+        <td class="m" data-l="LUTs">{fmt(p.luts)}</td>
+        <td data-l="Periféricos">{p.features}</td>
+        <td class="m" data-l="Nivel">{p.level ?? '—'}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

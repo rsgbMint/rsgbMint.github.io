@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ApuntesTable from '../../components/ApuntesTable.astro';
+import { COMPANY } from '../../config';
+import { getApuntes } from '../../lib/projects';
+
+const apuntes = await getApuntes();
+---
+
+<Base title="Apuntes" description="Tutoriales cortos de diseño digital: circuitos combinacionales, secuenciales y técnicas básicas en VHDL y Verilog.">
+  <PageHead title="Apuntes" note="para aprender desde cero" intro="Notas y tutoriales cortos de diseño digital, con teoría, código HDL y simulación.">
+    <p class="more muted">¿Quieres aprender en orden y con placa? Mira los cursos de <a href={COMPANY.url} target="_blank" rel="noopener">{COMPANY.name}</a>.</p>
+  </PageHead>
+  <section class="sec">
+    {apuntes.length ? <ApuntesTable items={apuntes} caption="Índice de apuntes" /> : <div class="empty">Pronto habrá apuntes aquí.</div>}
+  </section>
+</Base>
+
+<style>
+  .more { font-style: normal !important; font-size: 16px !important; margin-top: 10px !important; }
+  .more a { color: var(--spot); }
+</style>

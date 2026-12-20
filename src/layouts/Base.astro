@@ -1,12 +1,11 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '@fontsource/caveat/500.css';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE } from '../config';
+import { SITE, PROFILE, NAV } from '../config';
 
 interface Props {
   title?: string;
@@ -14,9 +13,14 @@ interface Props {
   image?: string;
 }
 const { title, description = SITE.description, image } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.title.split(' · ')[0]}` : SITE.title;
+const fullTitle = title ? `${title} — ${PROFILE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
+
+const path = Astro.url.pathname;
+const activeIndex = Math.max(0, NAV.findLastIndex((n) => (n.href === '/' ? path === '/' : path.startsWith(n.href))));
+const sheet = String(activeIndex + 1).padStart(2, '0');
+const total = String(NAV.length).padStart(2, '0');
 ---
 
 <!doctype html>
@@ -26,28 +30,83 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={PROFILE.name} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href="/fonts/texgyrebonum-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/texgyrebonum-bold.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>
-      (() => {
-        const saved = localStorage.getItem('theme');
-        const theme = saved ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        document.documentElement.dataset.theme = theme;
-      })();
-    </script>
+    <meta name="theme-color" content="#f2ede1" />
   </head>
   <body>
-    <Header />
-    <main>
-      <slot />
-    </main>
-    <Footer />
+    <div class="wrap">
+      <div class="top no-print">
+        <span>Hoja de datos · rev. {SITE.revision}</span>
+        {PROFILE.available && <span><b>●</b> Disponible para proyectos</span>}
+        <span>{PROFILE.location}</span>
+      </div>
+      <nav class="no-print" aria-label="Principal">
+        <a class="brand" href="/"><i>{SITE.brand.pre}</i> <b>{SITE.brand.name}</b></a>
+        <div class="links">
+          {NAV.map((n, i) => (
+            <a href={n.href} class:list={{ on: i === activeIndex }} aria-current={i === activeIndex ? 'page' : undefined}>
+              <span>{String(i + 1).padStart(2, '0')}</span> {n.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <main>
+        <slot />
+      </main>
+
+      <footer class="rotulo">
+        <div><small>Título</small><b>{title ?? 'Portafolio'} — {PROFILE.citation}</b></div>
+        <div><small>Dibujó</small><b>@{PROFILE.handle}</b></div>
+        <div><small>Hoja</small><b>{sheet} / {total}</b></div>
+        <div><small>Rev.</small><b>{SITE.revision}</b></div>
+      </footer>
+    </div>
   </body>
 </html>
+
+<style>
+  .top {
+    display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px;
+    padding: 18px 0 8px; border-bottom: 3px solid var(--ink); letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .top b { color: var(--spot); }
+  nav { display: flex; align-items: center; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--ink); font-family: var(--mono); font-size: 13px; }
+  .brand { margin-right: auto; font-family: var(--serif); font-size: 19px; white-space: nowrap; text-decoration: none; }
+  .brand i { color: var(--grey); }
+  .links { display: flex; gap: 2px; }
+  .links a { padding: 4px 9px; text-decoration: none; white-space: nowrap; }
+  .links a span { color: var(--grey); }
+  .links a:hover { background: #1a1f2b14; }
+  .links a.on { background: var(--ink); color: var(--paper); }
+  .links a.on span { color: #aaa; }
+  .rotulo {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; border: 1.5px solid var(--ink); margin: 34px 0 40px;
+    font-family: var(--mono); font-size: 12px; background: var(--paper);
+  }
+  .rotulo div { padding: 8px 12px; border-right: 1px solid var(--ink); }
+  .rotulo div:last-child { border-right: none; }
+  .rotulo small { display: block; color: var(--grey); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+  @media (max-width: 1100px) {
+    nav { flex-wrap: wrap; gap: 8px 4px; }
+    .links { width: 100%; overflow-x: auto; scrollbar-width: none; border-top: 1px dashed #1a1f2b44; padding-top: 8px; }
+  }
+  @media (max-width: 760px) {
+    .top { font-size: 10.5px; }
+    .top span:first-child { display: none; }
+    .brand { font-size: 18px; }
+    .rotulo { grid-template-columns: 1fr 1fr; }
+    .rotulo div { border-bottom: 1px solid var(--ink); }
+  }
+  @media print { .rotulo { margin-bottom: 0; } }
+</style>

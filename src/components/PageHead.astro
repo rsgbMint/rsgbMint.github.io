@@ -1,0 +1,27 @@
+---
+// Encabezado de las páginas interiores: "02 · Proyectos" + descripción + nota a mano opcional.
+import { NAV } from '../config';
+interface Props { title: string; intro?: string; note?: string; section?: string }
+const { title, intro, note, section } = Astro.props;
+const idx = NAV.findIndex((n) => n.label === (section ?? title));
+const num = idx >= 0 ? String(idx + 1).padStart(2, '0') : undefined;
+---
+
+<header class="ph">
+  {num && <div class="label">Sección {num}</div>}
+  <h1>{title}{note && <span class="note">{note}</span>}</h1>
+  {intro && <p class="muted">{intro}</p>}
+  <slot />
+</header>
+
+<style>
+  .ph { padding: 34px 0 22px; border-bottom: 1px solid var(--ink); }
+  h1 { font-size: 46px; line-height: 1.1; margin: 6px 0 8px; font-weight: 700; letter-spacing: -0.01em; }
+  h1 .note { font-size: 26px; margin-left: 16px; display: inline-block; transform: rotate(-3deg); font-weight: 500; letter-spacing: 0; vertical-align: 6px; }
+  p { font-size: 19px; font-style: italic; max-width: 62ch; margin: 0; }
+  @media (max-width: 760px) {
+    h1 { font-size: 34px; }
+    h1 .note { display: block; margin: 4px 0 0; font-size: 22px; }
+    p { font-size: 17px; }
+  }
+</style>

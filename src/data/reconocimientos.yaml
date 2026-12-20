@@ -1,0 +1,13 @@
+# Concursos ganados, fondos, becas y menciones. Mientras la lista esté vacía ([]),
+# la página muestra "en preparación" y la portada oculta la tabla.
+#
+# Ejemplo (borra el [] y quita los # de las líneas):
+# - id: concurso-2025
+#   year: 2025
+#   title: Nombre del concurso
+#   org: Institución organizadora
+#   type: premio            # premio | financiamiento | beca | mención | otro
+#   result: 1.er puesto
+#   project: deteccion-plagas-maiz   # opcional: enlaza a un proyecto
+#   url: https://...
+[]
