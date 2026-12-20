@@ -119,7 +119,7 @@ table.dt tr.draft td { opacity: 0.6; }
 .prose img { margin: 1.6rem auto; border: 1px solid var(--ink); background: #fff; padding: 8px; box-shadow: 4px 4px 0 #1a1f2b22; }
 .prose blockquote { margin: 1.5em 0; padding: 0.7em 1.1em; border-left: 3px solid var(--spot); background: var(--paper-2); }
 .prose blockquote p:last-child { margin: 0; }
-.prose table { border-collapse: collapse; margin: 1.5em 0; font-size: 15.5px; background: var(--paper-2); }
+.prose table { border-collapse: collapse; margin: 1.5em 0; font-size: 15.5px; background: var(--paper-2); display: block; max-width: max-content; overflow-x: auto; }
 .prose th, .prose td { border: 1px solid var(--ink); padding: 6px 12px; text-align: left; }
 .prose th { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
 .prose :not(pre) > code { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); border: 1px solid #1a1f2b33; padding: 0.05em 0.35em; }

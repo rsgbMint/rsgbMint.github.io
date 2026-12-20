@@ -29,14 +29,15 @@ export const PROFILE = {
 };
 
 /**
- * Redes sociales. El orden define los pines del chip:
- * los 3 primeros van a la izquierda (1→3) y los 3 siguientes a la derecha (4→6, de abajo hacia arriba).
- * TODO: confirma cada URL.
+ * Redes sociales (verificadas). El orden define los pines del chip, numerados como un DIP real:
+ * la primera mitad va a la izquierda (de arriba hacia abajo) y la segunda a la derecha (de abajo hacia arriba).
+ * Si el número es impar, el último pin queda como N.C. (no conectado).
  */
 export const SOCIAL: { id: IconName; label: string; url: string }[] = [
   { id: 'github', label: 'GitHub', url: 'https://github.com/rsgb24' },
   { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/rsgb24' },
   { id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@rsgb24' },
+  { id: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@rsgb24' },
   { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/rsgb24' },
   { id: 'email', label: 'Correo', url: `mailto:${PROFILE.email}` },
   { id: 'cv', label: 'CV', url: '/cv/' },
@@ -86,4 +87,4 @@ export const LEVELS = { basico: 1, intermedio: 2, avanzado: 3 } as const;
 export const LEVEL_LABEL = { basico: 'Básico', intermedio: 'Intermedio', avanzado: 'Avanzado' } as const;
 export type Level = keyof typeof LEVELS;
 
-export type IconName = 'github' | 'linkedin' | 'youtube' | 'instagram' | 'email' | 'cv' | 'x' | 'orcid';
+export type IconName = 'github' | 'linkedin' | 'youtube' | 'tiktok' | 'instagram' | 'email' | 'cv' | 'x' | 'orcid';

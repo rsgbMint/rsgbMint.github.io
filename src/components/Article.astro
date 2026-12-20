@@ -94,7 +94,7 @@ const specs = p.specs.filter((s) => (Array.isArray(s.v) ? s.v.length : s.v));
   .toc a:hover { color: var(--spot); }
   .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 50px; flex-wrap: wrap; }
   @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; gap: 0; }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
     aside { position: static; order: -1; margin-top: 22px; }
     .toc { display: none; }
     h1 { font-size: 32px; }
