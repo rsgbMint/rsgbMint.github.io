@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { LEVELS } from '../config';
+
+interface Props { project: CollectionEntry<'proyectos'> }
+const { project } = Astro.props;
+const { title, description, level, category, tags, cover, draft } = project.data;
+const lvl = LEVELS[level];
+---
+
+<article class="card project" data-level={level}>
+  <a href={`/proyectos/${project.id}/`} class="link" aria-label={title}></a>
+  <div class="thumb grid-bg">
+    {cover ? (
+      <Image src={cover} alt="" width={640} height={360} />
+    ) : (
+      <svg class="placeholder" viewBox="0 0 120 60" aria-hidden="true">
+        <path d="M5 45h15v-30h15v30h15v-30h15v30h15v-30h15v30h20" />
+      </svg>
+    )}
+    {draft && <span class="draft">BORRADOR</span>}
+  </div>
+  <div class="body">
+    <div class="meta">
+      <span class="level" style={`color:${lvl.color}`}>{lvl.label}</span>
+      <span class="cat">{category}</span>
+    </div>
+    <h3>{title}</h3>
+    <p class="muted">{description}</p>
+    <div class="tags">{tags.slice(0, 4).map((t) => <span class="chip">{t}</span>)}</div>
+  </div>
+</article>
+
+<style>
+  .project { position: relative; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
+  .project:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .link { position: absolute; inset: 0; z-index: 2; }
+  .thumb { aspect-ratio: 16 / 9; display: grid; place-items: center; border-bottom: 1px solid var(--border); background-color: var(--bg-2); position: relative; }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .placeholder { width: 60%; fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0.7; }
+  .draft { position: absolute; top: 10px; right: 10px; font: 600 0.7rem var(--mono); padding: 0.2rem 0.5rem; border-radius: 6px; background: var(--lvl-2); color: #000; }
+  .body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: 0.2rem; flex: 1; }
+  .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+  .cat { font-size: 0.8rem; color: var(--muted); }
+  h3 { font-size: 1.15rem; margin: 0 0 0.3rem; }
+  p { font-size: 0.93rem; margin: 0 0 1rem; flex: 1; }
+  .tags { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+</style>
