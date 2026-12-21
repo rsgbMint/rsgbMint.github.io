@@ -43,7 +43,7 @@ $$
 
 The FSM has four states. The two **CONFIRMA** (confirm) states, in orange, are the key: there the machine waits for the input to prove that the change is real. If it returns to its previous value too early, it was a bounce and the machine goes back (red arrows).
 
-![Debouncer state diagram](./diagrama-estados.svg)
+![Debouncer state diagram](./diagrama-estados.en.svg)
 
 | State | `btn_out` | Meaning | Leaves when… |
 |---|---|---|---|
@@ -154,7 +154,7 @@ Three design decisions:
 
 The testbench applies a press with bounces, holds it, releases it with more bounces and finally injects an isolated 3-cycle glitch. To keep the simulation short it uses `CLK_HZ => 10_000` and `T_MS => 1`, that is, **N = 10 cycles**.
 
-![GHDL simulation waveforms](./simulacion.svg)
+![GHDL simulation waveforms](./simulacion.en.svg)
 
 What you can see:
 
