@@ -24,7 +24,7 @@ export const PROFILE = {
   name: 'Roly S. Gutierrez Benito',
   citation: 'R. S. Gutierrez Benito',
   handle: 'rsgb24',
-  kicker: { es: 'Bachiller en Ing. Electrónica · Diseño digital con FPGA', en: "B.Sc. in Electronic Engineering · FPGA digital design" },
+  kicker: { es: 'Bachiller en Ing. Electrónica · FPGA y sistemas embebidos', en: 'B.Sc. in Electronic Engineering · FPGA & embedded systems' },
   tagline: { es: 'Diseño hardware digital, fabrico placas y enseño a hacerlo.', en: 'I design digital hardware, build boards and teach how to do it.' },
   roles: {
     es: ['Fundador y CEO de FPGAeduDesign', 'Investigador · LIECAR-UNSAAC', 'Docente'],
@@ -67,10 +67,12 @@ export const ABOUT = {
     es: [
       'Bachiller en Ingeniería Electrónica por la UNSAAC. Trabajo con FPGAs desde 2022: diseño <mark>hardware digital</mark> para redes neuronales y procesamiento de imágenes en tiempo real.',
       'Uso sobre todo FPGAs de <b>Gowin</b> y <b>Lattice</b> con herramientas <mark>open source</mark>. Como fundador y CEO de FPGAeduDesign diseño placas de desarrollo, desarrollo herramientas para el flujo abierto y enseño VHDL y Verilog.',
+      'También diseño <mark>sistemas embebidos sobre FPGA</mark>: SoCs con CPU <b>RISC-V</b> a los que integro periféricos y aceleradores propios, con firmware en C sin sistema operativo, memoria externa, video HDMI y almacenamiento en SD.',
     ],
     en: [
       'B.Sc. in Electronic Engineering from UNSAAC (Peru). I have been working with FPGAs since 2022, designing <mark>digital hardware</mark> for neural networks and real-time image processing.',
       'I mostly use <b>Gowin</b> and <b>Lattice</b> FPGAs with <mark>open-source</mark> toolchains. As founder and CEO of FPGAeduDesign I design development boards, build tooling for the open flow and teach VHDL and Verilog.',
+      'I also build <mark>FPGA-based embedded systems</mark>: <b>RISC-V</b> SoCs where I integrate custom peripherals and accelerators, with bare-metal C firmware, external memory, HDMI video and SD storage.',
     ],
   },
   featuresNote: { es: 'open source, siempre que se pueda', en: 'open source whenever possible' },
@@ -78,6 +80,7 @@ export const ABOUT = {
     es: [
       'Diseño RTL en VHDL, Verilog y SystemVerilog',
       'Redes neuronales en FPGA: MLP, BNN y CNN en punto fijo',
+      'SoC <b>RISC-V</b> en FPGA: periféricos MMIO, DMA y firmware en C',
       'FPGAs <b>Gowin</b> y <b>Lattice</b> <span class="stamp">OPEN SOURCE</span>',
       'Síntesis y P&amp;R abiertos: Yosys · nextpnr · Apicula',
       'Simulación con GHDL, Icarus Verilog y Verilator',
@@ -88,6 +91,7 @@ export const ABOUT = {
     en: [
       'RTL design in VHDL, Verilog and SystemVerilog',
       'Neural networks on FPGA: fixed-point MLP, BNN and CNN',
+      '<b>RISC-V</b> SoCs on FPGA: MMIO peripherals, DMA, bare-metal C firmware',
       '<b>Gowin</b> and <b>Lattice</b> FPGAs <span class="stamp">OPEN SOURCE</span>',
       'Open synthesis and P&amp;R: Yosys · nextpnr · Apicula',
       'Simulation with GHDL, Icarus Verilog and Verilator',
@@ -114,8 +118,8 @@ export const TIMELINE: { period: Tr; title: Tr; org: string; text: Tr }[] = [
     title: { es: 'Investigador', en: 'Researcher' },
     org: 'LIECAR, UNSAAC',
     text: {
-      es: 'Clasificadores neuronales pixel-síncronos en FPGA para agricultura de precisión.',
-      en: 'Pixel-synchronous neural classifiers on FPGA for precision agriculture.',
+      es: 'Clasificadores neuronales pixel-síncronos en FPGA y SoCs RISC-V con aceleradores propios, para agricultura de precisión.',
+      en: 'Pixel-synchronous neural classifiers on FPGA and RISC-V SoCs with custom accelerators, for precision agriculture.',
     },
   },
   {
