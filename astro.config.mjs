@@ -4,7 +4,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
-  site: 'https://s4ndrow.github.io',
+  site: 'https://rsgbmint.github.io',
   integrations: [sitemap()],
   markdown: {
     remarkPlugins: [remarkMath],

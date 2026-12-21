@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const SITE = {
-  url: 'https://s4ndrow.github.io',
+  url: 'https://rsgbmint.github.io',
   title: 'Roly S. Gutierrez Benito — Portafolio',
   description:
     'Portafolio de Roly S. Gutierrez Benito (@rsgb24), fundador y CEO de FPGAeduDesign: diseño digital con FPGA, redes neuronales y procesamiento de imágenes en hardware, herramientas open source y placas de desarrollo.',
