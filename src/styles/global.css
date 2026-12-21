@@ -93,6 +93,7 @@ table.dt caption {
   text-transform: uppercase; letter-spacing: 0.08em; padding: 0 0 10px;
 }
 table.dt caption::before { content: 'Tabla ' counter(tabla) ' · '; }
+html[lang='en'] table.dt caption::before { content: 'Table ' counter(tabla) ' · '; }
 table.dt caption .note { text-transform: none; letter-spacing: 0; font-size: 22px; margin-left: 10px; font-weight: 500; }
 table.dt caption a { float: right; font-weight: 500; letter-spacing: 0.04em; }
 table.dt th {
@@ -105,6 +106,7 @@ table.dt td b, table.dt td .t { font-size: 18px; font-weight: 700; }
 table.dt td .t { text-decoration: none; }
 table.dt td .t:hover { color: var(--spot); text-decoration: underline; text-underline-offset: 3px; }
 table.dt td .d { display: block; color: var(--grey); }
+table.dt td .lng { font-family: var(--mono); font-size: 11px; color: var(--grey); margin-left: 6px; white-space: nowrap; }
 table.dt tr.draft td { opacity: 0.6; }
 .empty { font-family: var(--mono); font-size: 13px; color: var(--grey); border: 1.5px dashed #1a1f2b55; padding: 18px; text-align: center; }
 .empty .note { display: block; margin-bottom: 4px; }

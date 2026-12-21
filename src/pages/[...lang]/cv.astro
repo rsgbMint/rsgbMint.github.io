@@ -1,59 +1,63 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import SocialButtons from '../components/SocialButtons.astro';
-import ProjectsTable from '../components/ProjectsTable.astro';
-import ProductsTable from '../components/ProductsTable.astro';
-import AwardsTable from '../components/AwardsTable.astro';
-import PubsTable from '../components/PubsTable.astro';
-import { PROFILE, ABOUT, TIMELINE, SOCIAL } from '../config';
-import { getProjects } from '../lib/projects';
-import photo from '../assets/perfil.jpg';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import SocialButtons from '../../components/SocialButtons.astro';
+import ProjectsTable from '../../components/ProjectsTable.astro';
+import ProductsTable from '../../components/ProductsTable.astro';
+import AwardsTable from '../../components/AwardsTable.astro';
+import PubsTable from '../../components/PubsTable.astro';
+import { PROFILE, ABOUT, TIMELINE, SOCIAL, CV_PDF } from '../../config';
+import { getProjects } from '../../lib/projects';
+import { langPaths, langOf, t, pick } from '../../i18n';
+import photo from '../../assets/perfil.jpg';
 
-const projects = await getProjects();
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+const T = t(lang);
+const projects = await getProjects(lang);
 const productos = await getCollection('productos');
 const premios = (await getCollection('reconocimientos')).sort((a, b) => b.data.year - a.data.year);
 const pubs = (await getCollection('publicaciones')).sort((a, b) => b.data.year - a.data.year);
 const links = SOCIAL.filter((s) => s.id !== 'cv');
 ---
 
-<Base title="CV" description={`Currículum de ${PROFILE.name}.`}>
-  <PageHead title="Currículum" section="CV" note="también en papel">
-    <div class="actions no-print"><a class="btn primary" href="/cv/Roly-Gutierrez-Benito-CV-EN.pdf" download>CV in English (PDF)</a> <button class="btn" onclick="window.print()">Imprimir esta página</button></div>
+<Base lang={lang} title="CV" description={T.cvDesc(PROFILE.name)}>
+  <PageHead lang={lang} title={T.cvTitle} section="/cv/" note={T.cvNote}>
+    <div class="actions no-print"><a class="btn primary" href={CV_PDF} download>{T.cvPdf}</a> <button class="btn" onclick="window.print()">{T.print}</button></div>
   </PageHead>
 
   <section class="cvhead">
     <Image src={photo} alt={PROFILE.name} width={240} height={288} class="ph" />
     <div>
       <h2 class="nm">{PROFILE.name}</h2>
-      <p class="muted it">{PROFILE.kicker} · {PROFILE.location}</p>
+      <p class="muted it">{pick(PROFILE.kicker, lang)} · {pick(PROFILE.location, lang)}</p>
       <ul class="contact mono">
-        {links.map((s) => <li><span class="muted">{s.label}:</span> <a href={s.url}>{s.url.replace(/^mailto:|^https?:\/\/(www\.)?/, '')}</a></li>)}
+        {links.map((s) => <li><span class="muted">{pick(s.label, lang)}:</span> <a href={s.url}>{s.url.replace(/^mailto:|^https?:\/\/(www\.)?/, '')}</a></li>)}
       </ul>
-      <div class="no-print"><SocialButtons note={false} /></div>
+      <div class="no-print"><SocialButtons lang={lang} note={false} /></div>
     </div>
   </section>
 
   <section class="grid">
-    <div><h2 class="rule">Perfil</h2>{ABOUT.paragraphs.map((p) => <p set:html={p} />)}</div>
-    <div><h2 class="rule">Competencias</h2><ul class="feat">{ABOUT.features.map((f) => <li set:html={f} />)}</ul></div>
+    <div><h2 class="rule">{T.profile}</h2>{ABOUT.paragraphs[lang].map((p) => <p set:html={p} />)}</div>
+    <div><h2 class="rule">{T.skills}</h2><ul class="feat">{ABOUT.features[lang].map((f) => <li set:html={f} />)}</ul></div>
   </section>
 
   <section class="sec">
-    <h2 class="rule">Trayectoria</h2>
+    <h2 class="rule">{T.experience}</h2>
     <ol class="tl">
       {TIMELINE.map((t) => (
-        <li><span class="label">{t.period}</span><b>{t.title}</b> — {t.org}<span class="muted d">{t.text}</span></li>
+        <li><span class="label">{pick(t.period, lang)}</span><b>{pick(t.title, lang)}</b> — {t.org}<span class="muted d">{pick(t.text, lang)}</span></li>
       ))}
     </ol>
   </section>
 
-  {projects.length > 0 && <section class="sec"><ProjectsTable items={projects} caption="Proyectos" /></section>}
-  <section class="sec"><ProductsTable items={productos} /></section>
-  {premios.length > 0 && <section class="sec"><AwardsTable items={premios} /></section>}
-  {pubs.length > 0 && <section class="sec"><PubsTable items={pubs} /></section>}
+  {projects.length > 0 && <section class="sec"><ProjectsTable lang={lang} items={projects} /></section>}
+  <section class="sec"><ProductsTable lang={lang} items={productos} /></section>
+  {premios.length > 0 && <section class="sec"><AwardsTable lang={lang} items={premios} /></section>}
+  {pubs.length > 0 && <section class="sec"><PubsTable lang={lang} items={pubs} /></section>}
 </Base>
 
 <style>

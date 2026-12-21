@@ -1,0 +1,28 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import ApuntesTable from '../../../components/ApuntesTable.astro';
+import { COMPANY } from '../../../config';
+import { getApuntes } from '../../../lib/projects';
+import { langPaths, langOf, t } from '../../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+const T = t(lang);
+const apuntes = await getApuntes(lang);
+---
+
+<Base lang={lang} title={T.notes} description={T.notesDesc}>
+  <PageHead lang={lang} section="/apuntes/" title={T.notes} note={T.fromScratch} intro={T.notesIntro}>
+    {T.notesLangNote && <p class="more muted">{T.notesLangNote}</p>}
+    <p class="more muted">{T.notesMore} <a href={COMPANY.url} target="_blank" rel="noopener">{COMPANY.name}</a>.</p>
+  </PageHead>
+  <section class="sec">
+    {apuntes.length ? <ApuntesTable lang={lang} items={apuntes} caption={T.notesIndex} /> : <div class="empty">{T.notesSoon}</div>}
+  </section>
+</Base>
+
+<style>
+  .more { font-style: normal !important; font-size: 16px !important; margin-top: 10px !important; }
+  .more a { color: var(--spot); }
+</style>

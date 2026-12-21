@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PubsTable from '../../components/PubsTable.astro';
+import { langPaths, langOf, t } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+const T = t(lang);
+const pubs = (await getCollection('publicaciones')).sort((a, b) => b.data.year - a.data.year);
+---
+
+<Base lang={lang} title={T.publications} description={T.pubsDesc}>
+  <PageHead lang={lang} section="/publicaciones/" title={T.publications} intro={T.pubsIntro} />
+  <section class="sec">
+    {pubs.length ? <PubsTable lang={lang} items={pubs} /> : <div class="empty"><span class="note">{T.inProgress}</span>{T.pubsSoon}</div>}
+  </section>
+</Base>

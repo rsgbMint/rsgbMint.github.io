@@ -15,7 +15,7 @@ npm run build    # genera el sitio en dist/ (sin borradores)
 
 | Qué | Dónde |
 |---|---|
-| Nombre, frase, redes (pines del chip), características, trayectoria | `src/config.ts` |
+| Nombre, frase, redes (pines del chip), características, trayectoria (en ambos idiomas) | `src/config.ts` |
 | Foto | `src/assets/perfil.jpg` |
 | **Proyectos** (trabajos importantes) | `src/content/proyectos/<nombre>/index.md` |
 | **Apuntes** (tutoriales cortos) | `src/content/apuntes/<nombre>/index.md` |
@@ -25,6 +25,16 @@ npm run build    # genera el sitio en dist/ (sin borradores)
 
 Las secciones vacías muestran "en preparación" y no aparecen en la portada.
 El CV (`/cv/`) se arma solo con todo lo anterior y se puede imprimir o guardar como PDF.
+
+## Idiomas (español / inglés)
+
+El sitio está en español en `/` y en inglés en `/en/`; el botón **ES | EN** de arriba cambia entre ambos.
+
+- **Tus datos** (`src/config.ts`): los textos que cambian van como `{ es: '…', en: '…' }`.
+- **Textos de la interfaz** (botones, tablas, títulos de sección): `src/i18n.ts`.
+- **Proyectos y apuntes**: junto a `index.md` (español) crea `index.en.md` (inglés) en la misma carpeta.
+  Si no existe la versión en inglés, la página en `/en/` muestra el texto en español con un aviso.
+- **Placas**: el campo `features_en` de `src/data/productos.yaml`.
 
 ## Agregar un proyecto
 

@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProductsTable from '../../components/ProductsTable.astro';
+import { COMPANY } from '../../config';
+import { langPaths, langOf, t } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+const T = t(lang);
+const productos = await getCollection('productos');
+---
+
+<Base lang={lang} title={T.products} description={T.productsDesc(COMPANY.name)}>
+  <PageHead lang={lang} section="/productos/" title={T.products} note={T.madeInCusco} intro={T.productsIntro(COMPANY.name)} />
+  <section class="sec">
+    <ProductsTable lang={lang} items={productos} />
+    <p class="muted foot">{T.productsFoot} <a href={COMPANY.boardsUrl} target="_blank" rel="noopener">{COMPANY.name} ↗</a>.</p>
+  </section>
+</Base>
+
+<style>
+  .foot { margin-top: 18px; font-size: 15px; }
+  .foot a { color: var(--spot); }
+</style>

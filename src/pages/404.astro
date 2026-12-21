@@ -2,17 +2,20 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Página no encontrada">
+<Base lang="es" title="Página no encontrada · Page not found" alternate={false}>
   <section class="nf">
-    <p class="label">Error 404 · pin flotante</p>
+    <p class="label">Error 404 · pin flotante · floating pin</p>
     <h1>Esta señal no está conectada</h1>
+    <p class="en" lang="en">This signal is not connected</p>
     <p class="note">revisa el enlace, o vuelve al inicio ↓</p>
     <a class="btn primary" href="/">Volver al inicio</a>
+    <a class="btn" href="/en/" lang="en">Back to home</a>
   </section>
 </Base>
 
 <style>
   .nf { text-align: center; padding: 90px 0 70px; }
-  h1 { font-size: 40px; margin: 8px 0; }
+  h1 { font-size: 40px; margin: 8px 0 0; }
+  .en { font-size: 22px; font-style: italic; color: var(--grey); margin: 4px 0 14px; }
   .note { margin-bottom: 26px; }
 </style>

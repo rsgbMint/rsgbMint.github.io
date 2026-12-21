@@ -2,17 +2,18 @@
 // Redes como botones con ícono (se usa en móvil y en el CV).
 import Icon from './Icon.astro';
 import { SOCIAL, PROFILE } from '../config';
-interface Props { note?: boolean; exclude?: string[] }
-const { note = true, exclude = ['cv'] } = Astro.props;
+import { type Lang, t, pick } from '../i18n';
+interface Props { lang: Lang; note?: boolean; exclude?: string[] }
+const { lang, note = true, exclude = ['cv'] } = Astro.props;
 const items = SOCIAL.filter((s) => !exclude.includes(s.id));
 ---
 
 <div class="social">
-  {note && <span class="note">así me encuentras en mis redes <span class="arr"></span></span>}
+  {note && <span class="note">{t(lang).findMe} <span class="arr"></span></span>}
   <a class="handle" href={SOCIAL[0]?.url}>@{PROFILE.handle}</a>
   <div class="icons">
     {items.map((s) => (
-      <a href={s.url} aria-label={s.label} title={s.label} target={s.url.startsWith('http') ? '_blank' : undefined} rel="noopener">
+      <a href={s.url} aria-label={pick(s.label, lang)} title={pick(s.label, lang)} target={s.url.startsWith('http') ? '_blank' : undefined} rel="noopener">
         <Icon name={s.id} size={17} />
       </a>
     ))}

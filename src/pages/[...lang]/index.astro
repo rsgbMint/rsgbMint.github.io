@@ -1,67 +1,71 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import Chip from '../components/Chip.astro';
-import SocialButtons from '../components/SocialButtons.astro';
-import ProjectsTable from '../components/ProjectsTable.astro';
-import ApuntesTable from '../components/ApuntesTable.astro';
-import ProductsTable from '../components/ProductsTable.astro';
-import AwardsTable from '../components/AwardsTable.astro';
-import PubsTable from '../components/PubsTable.astro';
-import { PROFILE, ABOUT } from '../config';
-import { getProjects, getApuntes } from '../lib/projects';
-import photo from '../assets/perfil.jpg';
+import Base from '../../layouts/Base.astro';
+import Chip from '../../components/Chip.astro';
+import SocialButtons from '../../components/SocialButtons.astro';
+import ProjectsTable from '../../components/ProjectsTable.astro';
+import ApuntesTable from '../../components/ApuntesTable.astro';
+import ProductsTable from '../../components/ProductsTable.astro';
+import AwardsTable from '../../components/AwardsTable.astro';
+import PubsTable from '../../components/PubsTable.astro';
+import { PROFILE, ABOUT } from '../../config';
+import { getProjects, getApuntes } from '../../lib/projects';
+import { langPaths, langOf, t, pick, url } from '../../i18n';
+import photo from '../../assets/perfil.jpg';
 
-const projects = await getProjects();
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+const T = t(lang);
+const projects = await getProjects(lang);
 const featured = projects.filter((p) => p.entry.data.featured);
 const shownProjects = (featured.length ? featured : projects).slice(0, 4);
-const apuntes = (await getApuntes()).slice(0, 4);
+const apuntes = (await getApuntes(lang)).slice(0, 4);
 const productos = await getCollection('productos');
 const premios = (await getCollection('reconocimientos')).sort((a, b) => b.data.year - a.data.year).slice(0, 4);
 const pubs = (await getCollection('publicaciones')).sort((a, b) => b.data.year - a.data.year).slice(0, 4);
 ---
 
-<Base>
+<Base lang={lang}>
   <header class="ficha">
     <figure class="photo">
       <span class="tape"></span>
       <Image src={photo} alt={PROFILE.name} width={340} height={408} loading="eager" />
-      <figcaption>{PROFILE.photoCaption}</figcaption>
+      <figcaption>{pick(PROFILE.photoCaption, lang)}</figcaption>
     </figure>
     <div class="who">
-      <div class="label kicker">{PROFILE.kicker}</div>
+      <div class="label kicker">{pick(PROFILE.kicker, lang)}</div>
       <h1 class="name">{PROFILE.name}<span class="dot">.</span></h1>
-      <p class="tagline">{PROFILE.tagline}</p>
-      <div class="social-m"><SocialButtons /></div>
+      <p class="tagline">{pick(PROFILE.tagline, lang)}</p>
+      <div class="social-m"><SocialButtons lang={lang} /></div>
     </div>
-    <aside class="side"><Chip /></aside>
+    <aside class="side"><Chip lang={lang} /></aside>
   </header>
-  <div class="roles">{PROFILE.roles.join(' · ')}</div>
+  <div class="roles">{PROFILE.roles[lang].join(' · ')}</div>
 
   <section class="grid">
     <div>
-      <h2 class="rule">Descripción general</h2>
-      {ABOUT.paragraphs.map((p) => <p set:html={p} />)}
+      <h2 class="rule">{T.overview}</h2>
+      {ABOUT.paragraphs[lang].map((p) => <p set:html={p} />)}
       <div class="btns">
-        <a class="btn primary" href="/proyectos/">Ver proyectos →</a>
-        <a class="btn" href="/cv/">Ver CV</a>
+        <a class="btn primary" href={url(lang, '/proyectos/')}>{T.seeProjects}</a>
+        <a class="btn" href={url(lang, '/cv/')}>{T.seeCv}</a>
       </div>
     </div>
     <div>
-      <h2 class="rule">Características <span class="note">{ABOUT.featuresNote}</span></h2>
-      <ul class="feat">{ABOUT.features.map((f) => <li set:html={f} />)}</ul>
+      <h2 class="rule">{T.features} <span class="note">{pick(ABOUT.featuresNote, lang)}</span></h2>
+      <ul class="feat">{ABOUT.features[lang].map((f) => <li set:html={f} />)}</ul>
     </div>
   </section>
 
   {shownProjects.length > 0 && (
-    <section class="sec"><ProjectsTable items={shownProjects} caption="Proyectos seleccionados" note="los que más me costaron" more={{ href: '/proyectos/', label: 'todos →' }} /></section>
+    <section class="sec"><ProjectsTable lang={lang} items={shownProjects} caption={T.selectedProjects} note={T.hardestOnes} more={{ href: url(lang, '/proyectos/'), label: T.allM }} /></section>
   )}
-  <section class="sec"><ProductsTable items={productos} note="hechas en Cusco" /></section>
-  {premios.length > 0 && <section class="sec"><AwardsTable items={premios} more={{ href: '/reconocimientos/', label: 'todos →' }} /></section>}
-  {pubs.length > 0 && <section class="sec"><PubsTable items={pubs} more={{ href: '/publicaciones/', label: 'todas →' }} /></section>}
+  <section class="sec"><ProductsTable lang={lang} items={productos} note={T.madeInCusco} /></section>
+  {premios.length > 0 && <section class="sec"><AwardsTable lang={lang} items={premios} more={{ href: url(lang, '/reconocimientos/'), label: T.allM }} /></section>}
+  {pubs.length > 0 && <section class="sec"><PubsTable lang={lang} items={pubs} more={{ href: url(lang, '/publicaciones/'), label: T.allF }} /></section>}
   {apuntes.length > 0 && (
-    <section class="sec"><ApuntesTable items={apuntes} caption="Apuntes recientes" note="para aprender desde cero" more={{ href: '/apuntes/', label: 'todos →' }} /></section>
+    <section class="sec"><ApuntesTable lang={lang} items={apuntes} caption={T.recentNotes} note={T.fromScratch} more={{ href: url(lang, '/apuntes/'), label: T.allM }} /></section>
   )}
 </Base>
 

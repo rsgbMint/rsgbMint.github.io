@@ -1,29 +1,33 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import ProjectsTable from '../../components/ProjectsTable.astro';
-import { LEVEL_LABEL } from '../../config';
-import { getProjects } from '../../lib/projects';
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import ProjectsTable from '../../../components/ProjectsTable.astro';
+import { LEVEL_LABEL } from '../../../config';
+import { getProjects } from '../../../lib/projects';
+import { langPaths, langOf, t, url } from '../../../i18n';
 
-const projects = await getProjects();
-const filters = [['todos', 'Todos'], ...Object.entries(LEVEL_LABEL)];
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+const T = t(lang);
+const projects = await getProjects(lang);
+const filters = [['todos', T.all], ...Object.entries(LEVEL_LABEL[lang])];
 ---
 
-<Base title="Proyectos" description="Proyectos de diseño digital con FPGA: problema, arquitectura, implementación y resultados.">
-  <PageHead title="Proyectos" note="los que más me costaron" intro="Trabajos completos contados como caso: el problema, la arquitectura, la implementación en FPGA y los resultados." />
+<Base lang={lang} title={T.projects} description={T.projectsDesc}>
+  <PageHead lang={lang} section="/proyectos/" title={T.projects} note={T.hardestOnes} intro={T.projectsIntro} />
 
   {projects.length > 0 ? (
     <section class="sec">
-      <div class="filters" role="group" aria-label="Filtrar por nivel">
-        <span class="label">Filtrar:</span>
+      <div class="filters" role="group" aria-label={T.filterAria}>
+        <span class="label">{T.filter}</span>
         {filters.map(([k, l], i) => <button class="btn f" data-f={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
       </div>
-      <ProjectsTable items={projects} caption="Índice de proyectos" />
-      <p class="empty" id="none" hidden>No hay proyectos en este nivel todavía.</p>
+      <ProjectsTable lang={lang} items={projects} caption={T.projectIndex} />
+      <p class="empty" id="none" hidden>{T.noLevel}</p>
     </section>
   ) : (
     <section class="sec">
-      <div class="empty"><span class="note">en el banco de pruebas…</span>Estoy documentando mis proyectos. Mientras tanto, revisa los <a href="/apuntes/">apuntes</a>.</div>
+      <div class="empty"><span class="note">{T.onTheBench}</span>{T.documenting} <a href={url(lang, '/apuntes/')}>{T.notes.toLowerCase()}</a>.</div>
     </section>
   )}
 </Base>

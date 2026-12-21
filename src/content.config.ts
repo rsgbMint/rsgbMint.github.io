@@ -4,9 +4,19 @@ import { glob, file } from 'astro/loaders';
 
 const level = z.enum(['basico', 'intermedio', 'avanzado']);
 
+/**
+ * Cada proyecto o apunte vive en su carpeta: index.md (español) y, opcionalmente,
+ * index.en.md (inglés). El id es el nombre de la carpeta, más "@en" para la versión en inglés.
+ */
+const pattern = '**/index*.{md,mdx}';
+const generateId = ({ entry }: { entry: string }) => {
+  const m = entry.match(/^(.*?)\/?index(\.en)?\.mdx?$/);
+  return m ? `${m[1]}${m[2] ? '@en' : ''}` : entry;
+};
+
 /** Proyectos: trabajos importantes, contados como caso (problema → arquitectura → resultados). */
 const proyectos = defineCollection({
-  loader: glob({ pattern: '**/index.{md,mdx}', base: './src/content/proyectos' }),
+  loader: glob({ pattern, base: './src/content/proyectos', generateId }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -31,7 +41,7 @@ const proyectos = defineCollection({
 
 /** Apuntes: tutoriales cortos (MUX, divisor, flip-flops…). */
 const apuntes = defineCollection({
-  loader: glob({ pattern: '**/index.{md,mdx}', base: './src/content/apuntes' }),
+  loader: glob({ pattern, base: './src/content/apuntes', generateId }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -57,6 +67,7 @@ const productos = defineCollection({
     fpga: z.string(),
     luts: z.number(),
     features: z.string(),
+    features_en: z.string().optional(), // periféricos en inglés
     level: z.string().optional(),
     url: z.string(),
   }),

@@ -6,25 +6,35 @@ import '@fontsource/caveat/500.css';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import { SITE, PROFILE, NAV } from '../config';
+import { type Lang, t, url, pick, switchPath, LOCALE } from '../i18n';
 
 interface Props {
+  lang: Lang;
   title?: string;
   description?: string;
   image?: string;
+  /** false si la página no tiene versión en el otro idioma (p. ej. el 404). */
+  alternate?: boolean;
 }
-const { title, description = SITE.description, image } = Astro.props;
-const fullTitle = title ? `${title} — ${PROFILE.name}` : SITE.title;
+const { lang, title, description = pick(SITE.description, lang), image, alternate = true } = Astro.props;
+const T = t(lang);
+const fullTitle = title ? `${title} — ${PROFILE.name}` : pick(SITE.title, lang);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
+const other = switchPath(Astro.url.pathname);
+const alts = alternate
+  ? { [lang]: canonical.href, [other.lang]: new URL(other.href, Astro.site).href }
+  : {};
 
-const path = Astro.url.pathname;
+// Ruta sin el prefijo /en, para marcar la sección activa
+const path = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
 const activeIndex = Math.max(0, NAV.findLastIndex((n) => (n.href === '/' ? path === '/' : path.startsWith(n.href))));
 const sheet = String(activeIndex + 1).padStart(2, '0');
 const total = String(NAV.length).padStart(2, '0');
 ---
 
 <!doctype html>
-<html lang={SITE.lang}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -36,7 +46,10 @@ const total = String(NAV.length).padStart(2, '0');
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href="/fonts/texgyrebonum-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/texgyrebonum-bold.woff2" as="font" type="font/woff2" crossorigin />
+    {Object.entries(alts).map(([l, h]) => <link rel="alternate" hreflang={l} href={h} />)}
+    {alternate && <link rel="alternate" hreflang="x-default" href={alts.es} />}
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={LOCALE[lang].replace('-', '_')} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -46,16 +59,23 @@ const total = String(NAV.length).padStart(2, '0');
   <body>
     <div class="wrap">
       <div class="top no-print">
-        <span>Hoja de datos · rev. {SITE.revision}</span>
-        {PROFILE.available && <span><b>●</b> Disponible para proyectos</span>}
-        <span>{PROFILE.location}</span>
+        <span>{T.sheet} {SITE.revision}</span>
+        {PROFILE.available && <span><b>●</b> {T.available}</span>}
+        <span class="right">
+          {pick(PROFILE.location, lang)}
+          {alternate && (
+            <a class="lang" href={other.href} hreflang={other.lang} lang={other.lang} title={T.switchTo}>
+              <span class:list={{ on: lang === 'es' }}>ES</span><span class:list={{ on: lang === 'en' }}>EN</span>
+            </a>
+          )}
+        </span>
       </div>
-      <nav class="no-print" aria-label="Principal">
-        <a class="brand" href="/"><i>{SITE.brand.pre}</i> <b>{SITE.brand.name}</b></a>
+      <nav class="no-print" aria-label={T.mainNav}>
+        <a class="brand" href={url(lang, '/')}><i>{pick(SITE.brand.pre, lang)}</i> <b>{SITE.brand.name}</b></a>
         <div class="links">
           {NAV.map((n, i) => (
-            <a href={n.href} class:list={{ on: i === activeIndex }} aria-current={i === activeIndex ? 'page' : undefined}>
-              <span>{String(i + 1).padStart(2, '0')}</span> {n.label}
+            <a href={url(lang, n.href)} class:list={{ on: i === activeIndex }} aria-current={i === activeIndex ? 'page' : undefined}>
+              <span>{String(i + 1).padStart(2, '0')}</span> {pick(n.label, lang)}
             </a>
           ))}
         </div>
@@ -66,10 +86,10 @@ const total = String(NAV.length).padStart(2, '0');
       </main>
 
       <footer class="rotulo">
-        <div><small>Título</small><b>{title ?? 'Portafolio'} — {PROFILE.citation}</b></div>
-        <div><small>Dibujó</small><b>@{PROFILE.handle}</b></div>
-        <div><small>Hoja</small><b>{sheet} / {total}</b></div>
-        <div><small>Rev.</small><b>{SITE.revision}</b></div>
+        <div><small>{T.footTitle}</small><b>{title ?? T.portfolio} — {PROFILE.citation}</b></div>
+        <div><small>{T.footDrawn}</small><b>@{PROFILE.handle}</b></div>
+        <div><small>{T.footSheet}</small><b>{sheet} / {total}</b></div>
+        <div><small>{T.footRev}</small><b>{SITE.revision}</b></div>
       </footer>
     </div>
   </body>
@@ -81,6 +101,11 @@ const total = String(NAV.length).padStart(2, '0');
     padding: 18px 0 8px; border-bottom: 3px solid var(--ink); letter-spacing: 0.05em; text-transform: uppercase;
   }
   .top b { color: var(--spot); }
+  .top .right { display: flex; align-items: center; gap: 14px; }
+  .lang { display: inline-flex; border: 1.5px solid var(--ink); text-decoration: none; font-weight: 600; line-height: 1; }
+  .lang span { padding: 3px 6px; color: var(--grey); }
+  .lang span.on { background: var(--ink); color: var(--paper); }
+  .lang:hover span:not(.on) { color: var(--spot); }
   nav { display: flex; align-items: center; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--ink); font-family: var(--mono); font-size: 13px; }
   .brand { margin-right: auto; font-family: var(--serif); font-size: 19px; white-space: nowrap; text-decoration: none; }
   .brand i { color: var(--grey); }
@@ -103,7 +128,7 @@ const total = String(NAV.length).padStart(2, '0');
   }
   @media (max-width: 760px) {
     .top { font-size: 10.5px; }
-    .top span:first-child { display: none; }
+    .top > span:first-child { display: none; }
     .brand { font-size: 18px; }
     .rotulo { grid-template-columns: 1fr 1fr; }
     .rotulo div { border-bottom: 1px solid var(--ink); }

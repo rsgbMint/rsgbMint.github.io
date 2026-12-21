@@ -4,10 +4,13 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import { LEVELS, LEVEL_LABEL, type Level } from '../config';
-import { formatDate } from '../lib/projects';
+import { type Lang, t, formatDate } from '../i18n';
 
 interface Spec { k: string; v?: string | string[]; href?: string }
 interface Props {
+  lang: Lang;
+  /** true si se pidió inglés y la página solo existe en español */
+  fallback?: boolean;
   kind: { label: string; href: string };
   refId: string;
   title: string;
@@ -24,47 +27,49 @@ interface Props {
   next?: { href: string; title: string };
 }
 const p = Astro.props;
+const T = t(p.lang);
 const toc = p.headings.filter((h) => h.depth === 2);
 const specs = p.specs.filter((s) => (Array.isArray(s.v) ? s.v.length : s.v));
 ---
 
-<Base title={p.title} description={p.description} image={p.cover?.src}>
+<Base lang={p.lang} title={p.title} description={p.description} image={p.cover?.src}>
   <article>
     <header class="ah">
       <a class="back label" href={p.kind.href}>← {p.kind.label}</a>
       <div class="meta label">
-        <span>{p.refId}</span><span>·</span><span>{p.category}</span><span>·</span><time datetime={p.date.toISOString()}>{formatDate(p.date)}</time>
-        {p.draft && <span class="stamp">BORRADOR</span>}
+        <span>{p.refId}</span><span>·</span><span>{p.category}</span><span>·</span><time datetime={p.date.toISOString()}>{formatDate(p.date, p.lang)}</time>
+        {p.draft && <span class="stamp">{T.draft}</span>}
         {p.stamp && <span class="stamp">{p.stamp}</span>}
       </div>
       <h1>{p.title}</h1>
       <p class="lead">{p.description}</p>
+      {p.fallback && <p class="fb label">{T.fallbackNote}</p>}
     </header>
 
     {p.cover && (
-      <figure class="cover"><Image src={p.cover} alt={p.title} width={1000} /><figcaption class="label">Figura 0 · {p.title}</figcaption></figure>
+      <figure class="cover"><Image src={p.cover} alt={p.title} width={1000} /><figcaption class="label">{T.figure0} · {p.title}</figcaption></figure>
     )}
 
     <div class="layout">
-      <div class="prose"><slot /></div>
+      <div class="prose" lang={p.fallback ? 'es' : undefined}><slot /></div>
       <aside>
         <table class="spec">
-          <caption>Ficha técnica</caption>
-          <tr><td>Nivel</td><td><span class="lvl">{[1, 2, 3].map((n) => <i class:list={{ on: n <= LEVELS[p.level] }} />)}</span> {LEVEL_LABEL[p.level]}</td></tr>
+          <caption>{T.specSheet}</caption>
+          <tr><td>{T.level}</td><td><span class="lvl">{[1, 2, 3].map((n) => <i class:list={{ on: n <= LEVELS[p.level] }} />)}</span> {LEVEL_LABEL[p.lang][p.level]}</td></tr>
           {specs.map((s) => (
             <tr><td>{s.k}</td><td>{s.href ? <a href={s.href} target="_blank" rel="noopener">{s.v} ↗</a> : Array.isArray(s.v) ? s.v.join(' · ') : s.v}</td></tr>
           ))}
         </table>
         {toc.length > 1 && (
-          <nav class="toc" aria-label="Contenido">
-            <div class="label">Contenido</div>
+          <nav class="toc" aria-label={T.contents}>
+            <div class="label">{T.contents}</div>
             <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
           </nav>
         )}
       </aside>
     </div>
 
-    <nav class="pager" aria-label="Más">
+    <nav class="pager" aria-label={T.more}>
       {p.prev ? <a class="btn" href={p.prev.href}>← {p.prev.title}</a> : <span />}
       {p.next && <a class="btn" href={p.next.href}>{p.next.title} →</a>}
     </nav>
@@ -78,6 +83,7 @@ const specs = p.specs.filter((s) => (Array.isArray(s.v) ? s.v.length : s.v));
   .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 18px; }
   h1 { font-size: 44px; line-height: 1.12; margin: 8px 0 10px; letter-spacing: -0.01em; }
   .lead { font-size: 20px; font-style: italic; color: var(--grey); max-width: 60ch; margin: 0; }
+  .fb { margin-top: 14px; display: inline-block; border: 1.5px dashed var(--spot); color: var(--spot); padding: 6px 10px; }
   .cover { margin: 28px 0 0; }
   .cover img { width: 100%; max-height: 440px; object-fit: contain; background: #fff; border: 1px solid var(--ink); padding: 8px; }
   .cover figcaption { margin-top: 6px; }

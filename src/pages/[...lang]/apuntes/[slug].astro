@@ -1,0 +1,50 @@
+---
+import { render } from 'astro:content';
+import Article from '../../../components/Article.astro';
+import { getApuntes } from '../../../lib/projects';
+import { LANGS, t, url } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of LANGS) {
+    const list = await getApuntes(lang);
+    paths.push(
+      ...list.map((item, i) => ({
+        params: { lang: lang === 'en' ? 'en' : undefined, slug: item.slug },
+        props: { lang, item, prev: list[i + 1], next: list[i - 1] },
+      })),
+    );
+  }
+  return paths;
+}
+
+const { lang, item, prev, next } = Astro.props;
+const T = t(lang);
+const { entry, ref, fallback } = item;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+---
+
+<Article
+  lang={lang}
+  fallback={fallback}
+  kind={{ label: T.notes, href: url(lang, '/apuntes/') }}
+  refId={ref}
+  title={d.title}
+  description={d.description}
+  date={d.date}
+  level={d.level}
+  category={d.category}
+  cover={d.cover}
+  draft={d.draft}
+  headings={headings}
+  specs={[
+    { k: 'HDL', v: d.hdl ?? d.language },
+    { k: T.tools, v: d.tools },
+    { k: T.topics, v: d.tags },
+  ]}
+  prev={prev && { href: url(lang, `/apuntes/${prev.slug}/`), title: prev.entry.data.title }}
+  next={next && { href: url(lang, `/apuntes/${next.slug}/`), title: next.entry.data.title }}
+>
+  <Content />
+</Article>

@@ -5,6 +5,7 @@
   fpga: Gowin GW2AR-18
   luts: 20736
   features: HDMI 1080p, cámara DVP, audio estéreo 24 bit, Ethernet 10/100
+  features_en: HDMI 1080p, DVP camera, 24-bit stereo audio, 10/100 Ethernet
   level: Avanzado
   url: https://www.fpgaedudesign.com/#placas
 
@@ -13,6 +14,7 @@
   fpga: Gowin GW1NR-9C
   luts: 8640
   features: HDMI, cámara DVP, ADC, USB-C
+  features_en: HDMI, DVP camera, ADC, USB-C
   level: Intermedio
   url: https://www.fpgaedudesign.com/#placas
 
@@ -21,6 +23,7 @@
   fpga: Gowin GW1NSR-4C
   luts: 4608
   features: DSP, UART, LEDs RGB, USB-C
+  features_en: DSP, UART, RGB LEDs, USB-C
   level: Intermedio
   url: https://www.fpgaedudesign.com/#placas
 
@@ -29,5 +32,6 @@
   fpga: Gowin GW1NZ-1
   luts: 1152
   features: LEDs, displays, PMOD ×2, USB-C
+  features_en: LEDs, displays, 2× PMOD, USB-C
   level: Inicial
   url: https://www.fpgaedudesign.com/#placas

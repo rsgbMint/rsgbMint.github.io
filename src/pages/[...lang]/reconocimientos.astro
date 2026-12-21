@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import AwardsTable from '../../components/AwardsTable.astro';
+import { langPaths, langOf, t } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+const T = t(lang);
+const items = (await getCollection('reconocimientos')).sort((a, b) => b.data.year - a.data.year);
+---
+
+<Base lang={lang} title={T.awards} description={T.awardsDesc}>
+  <PageHead lang={lang} section="/reconocimientos/" title={T.awards} intro={T.awardsIntro} />
+  <section class="sec">
+    {items.length ? <AwardsTable lang={lang} items={items} /> : <div class="empty"><span class="note">{T.inProgress}</span>{T.awardsSoon}</div>}
+  </section>
+</Base>

@@ -4,9 +4,13 @@
 // a la derecha (abajo → arriba). Si hay un número impar de redes, el último pin queda N.C.
 import Icon from './Icon.astro';
 import { SOCIAL, PROFILE } from '../config';
+import { type Lang, t, pick, url } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = t(lang);
 
 const half = Math.ceil(SOCIAL.length / 2);
-const pins = SOCIAL.map((s, i) => ({ ...s, n: i + 1 }));
+const pins = SOCIAL.map((s, i) => ({ ...s, label: pick(s.label, lang), url: s.url.startsWith('/') ? url(lang, s.url) : s.url, n: i + 1 }));
 const left = pins.slice(0, half);
 const right = pins.slice(half);
 const nc = half * 2 - SOCIAL.length; // pines sin conectar
@@ -24,14 +28,14 @@ const ext = (url: string) => url.startsWith('http');
   </div>
   <div class="chip" aria-hidden="true" style={`height:${chipH}px`}><span>{PROFILE.handle.toUpperCase()}</span><i></i></div>
   <div class="pins r">
-    {nc > 0 && <span class="pin nc" title={`Pin ${half * 2} · sin conectar`}><b></b><span>N.C.</span></span>}
+    {nc > 0 && <span class="pin nc" title={`Pin ${half * 2} · ${T.notConnected}`}><b></b><span>N.C.</span></span>}
     {[...right].reverse().map((p) => (
       <a class="pin" href={p.url} target={ext(p.url) ? '_blank' : undefined} rel="noopener" title={`Pin ${p.n} · ${p.label}`}>
         <b></b><Icon name={p.id} size={13} /><span>{p.label}</span>
       </a>
     ))}
   </div>
-  <div class="cap">@{PROFILE.handle} · diagrama de pines</div>
+  <div class="cap">@{PROFILE.handle} · {T.pinout}</div>
 </div>
 
 <style>

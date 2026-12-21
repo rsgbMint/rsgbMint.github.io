@@ -1,20 +1,22 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-interface Props { items: CollectionEntry<'publicaciones'>[]; more?: { href: string; label: string } }
-const { items, more } = Astro.props;
+import { type Lang, t, tv } from '../i18n';
+interface Props { lang: Lang; items: CollectionEntry<'publicaciones'>[]; more?: { href: string; label: string } }
+const { lang, items, more } = Astro.props;
+const T = t(lang);
 ---
 
 <table class="dt">
-  <caption>Publicaciones{more && <a href={more.href}>{more.label}</a>}</caption>
-  <thead><tr><th>Año</th><th>Título y autores</th><th>Publicado en</th><th>Tipo</th><th>Enlaces</th></tr></thead>
+  <caption>{T.publications}{more && <a href={more.href}>{more.label}</a>}</caption>
+  <thead><tr><th>{T.year}</th><th>{T.titleAuthors}</th><th>{T.venue}</th><th>{T.type}</th><th>{T.links}</th></tr></thead>
   <tbody>
     {items.map(({ data: p }) => (
       <tr>
         <td class="m">{p.year}</td>
         <td><b>{p.title}</b><span class="d">{p.authors}</span></td>
-        <td data-l="En"><i>{p.venue}</i></td>
-        <td class="m" data-l="Tipo">{p.type.toUpperCase()}{p.status && <span class="stamp" style="display:block;width:max-content;margin-top:6px">{p.status}</span>}</td>
-        <td class="m" data-l="Enlaces">
+        <td data-l={T.venueShort}><i>{p.venue}</i></td>
+        <td class="m" data-l={T.type}>{tv(p.type, lang).toUpperCase()}{p.status && <span class="stamp" style="display:block;width:max-content;margin-top:6px">{tv(p.status, lang)}</span>}</td>
+        <td class="m" data-l={T.links}>
           {p.doi && <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">DOI</a>}
           {p.url && <> · <a href={p.url} target="_blank" rel="noopener">web</a></>}
           {p.pdf && <> · <a href={p.pdf}>PDF</a></>}

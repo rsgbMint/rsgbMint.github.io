@@ -1,32 +1,35 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { LEVELS } from '../config';
-import { year } from '../lib/projects';
+import { LEVELS, LEVEL_LABEL } from '../config';
+import { type Lang, t, url } from '../i18n';
+import { year, type Item } from '../lib/projects';
 interface Props {
-  items: { entry: CollectionEntry<'apuntes'>; ref: string }[];
+  lang: Lang;
+  items: Item<'apuntes'>[];
   caption?: string;
   note?: string;
   more?: { href: string; label: string };
 }
-const { items, caption = 'Apuntes', note, more } = Astro.props;
+const { lang, items, caption, note, more } = Astro.props;
+const T = t(lang);
 ---
 
 <table class="dt">
-  <caption>{caption}{note && <span class="note">{note}</span>}{more && <a href={more.href}>{more.label}</a>}</caption>
-  <thead><tr><th>Ref.</th><th>Apunte</th><th>Tema</th><th>Nivel</th><th>HDL</th><th>Año</th></tr></thead>
+  <caption>{caption ?? T.notes}{note && <span class="note">{note}</span>}{more && <a href={more.href}>{more.label}</a>}</caption>
+  <thead><tr><th>{T.ref}</th><th>{T.note}</th><th>{T.topic}</th><th>{T.level}</th><th>HDL</th><th>{T.year}</th></tr></thead>
   <tbody>
-    {items.map(({ entry: a, ref }) => (
+    {items.map(({ entry: a, ref, slug, fallback }) => (
       <tr class:list={{ draft: a.data.draft }}>
         <td class="m">{ref}</td>
         <td>
-          <a class="t" href={`/apuntes/${a.id}/`}>{a.data.title}</a>
-          {a.data.draft && <span class="stamp">BORRADOR</span>}
+          <a class="t" href={url(lang, `/apuntes/${slug}/`)} hreflang={fallback ? 'es' : undefined}>{a.data.title}</a>
+          {a.data.draft && <span class="stamp">{T.draft}</span>}
+          {fallback && <span class="lng">({T.onlySpanish})</span>}
           <span class="d">{a.data.description}</span>
         </td>
-        <td data-l="Tema">{a.data.category}</td>
-        <td data-l="Nivel"><span class="lvl">{[1, 2, 3].map((n) => <i class:list={{ on: n <= LEVELS[a.data.level] }} />)}</span></td>
+        <td data-l={T.topic}>{a.data.category}</td>
+        <td data-l={T.level}><span class="lvl" title={LEVEL_LABEL[lang][a.data.level]}>{[1, 2, 3].map((n) => <i class:list={{ on: n <= LEVELS[a.data.level] }} />)}</span></td>
         <td class="m" data-l="HDL">{a.data.hdl ?? a.data.language ?? '—'}</td>
-        <td class="m" data-l="Año">{year(a.data.date)}</td>
+        <td class="m" data-l={T.year}>{year(a.data.date)}</td>
       </tr>
     ))}
   </tbody>
