@@ -13,7 +13,7 @@ stamp: PAPER UNDER REVIEW
 org: LIECAR · UNSAAC
 role: Lead author
 featured: true
-draft: true
+draft: false
 ---
 
 ## Summary

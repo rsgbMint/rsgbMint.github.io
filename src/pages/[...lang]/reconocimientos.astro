@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import AwardsTable from '../../components/AwardsTable.astro';
+import Galeria from '../../components/Galeria.astro';
+import { PREMIOS } from '../../data/galeria';
 import { langPaths, langOf, t } from '../../i18n';
 
 export const getStaticPaths = langPaths;
@@ -14,6 +16,10 @@ const items = (await getCollection('reconocimientos')).sort((a, b) => b.data.yea
 <Base lang={lang} title={T.awards} description={T.awardsDesc}>
   <PageHead lang={lang} section="/reconocimientos/" title={T.awards} intro={T.awardsIntro} />
   <section class="sec">
-    {items.length ? <AwardsTable lang={lang} items={items} /> : <div class="empty"><span class="note">{T.inProgress}</span>{T.awardsSoon}</div>}
+    {items.length ? <><AwardsTable lang={lang} items={items} /><div class="foto"><Galeria lang={lang} items={PREMIOS} /></div></> : <div class="empty"><span class="note">{T.inProgress}</span>{T.awardsSoon}</div>}
   </section>
 </Base>
+
+<style>
+  .foto { max-width: 520px; margin-top: 28px; }
+</style>

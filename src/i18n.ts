@@ -54,6 +54,8 @@ const es = {
   fromScratch: 'para aprender desde cero',
   madeInCusco: 'hechas en Cusco',
   findMe: 'así me encuentras en mis redes',
+  community: 'Docencia y comunidad',
+  communityNote: 'enseñar también es diseñar',
   pinout: 'diagrama de pines',
   notConnected: 'sin conectar',
 
@@ -167,6 +169,8 @@ const en: Dict = {
   fromScratch: 'learn from scratch',
   madeInCusco: 'made in Cusco',
   findMe: 'find me on social media',
+  community: 'Teaching & community',
+  communityNote: 'teaching is design too',
   pinout: 'pinout',
   notConnected: 'not connected',
 

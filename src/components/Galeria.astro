@@ -1,0 +1,26 @@
+---
+// Tira de fotos con pie de figura, al estilo de la hoja de datos.
+import { Image } from 'astro:assets';
+import type { Foto } from '../data/galeria';
+import { type Lang, pick } from '../i18n';
+interface Props { lang: Lang; items: Foto[]; start?: number }
+const { lang, items, start = 1 } = Astro.props;
+const fig = lang === 'en' ? 'Fig.' : 'Fig.';
+---
+
+<div class="gal" style={`--n:${Math.min(items.length, 3)}`}>
+  {items.map((f, i) => (
+    <figure>
+      <Image src={f.src} alt={pick(f.alt, lang)} widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 33vw" />
+      <figcaption>{fig} {start + i} — {pick(f.caption, lang)}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .gal { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 22px; }
+  figure { margin: 0; background: #fff; border: 1px solid var(--ink); padding: 6px 6px 8px; box-shadow: 4px 4px 0 #1a1f2b22; }
+  figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  figcaption { font-family: var(--mono); font-size: 11px; color: var(--grey); margin-top: 6px; line-height: 1.45; }
+  @media (max-width: 760px) { .gal { grid-template-columns: 1fr; } }
+</style>

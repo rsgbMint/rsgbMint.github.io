@@ -95,7 +95,11 @@ const reconocimientos = defineCollection({
   schema: z.object({
     year: z.number(),
     title: z.string(),
+    title_en: z.string().optional(),
     org: z.string(),
+    org_en: z.string().optional(),
+    note: z.string().optional(), // tu rol o un comentario breve
+    note_en: z.string().optional(),
     type: z.enum(['premio', 'financiamiento', 'beca', 'mención', 'otro']),
     result: z.string().optional(), // "1.er puesto", "S/ 50 000", …
     project: reference('proyectos').optional(),

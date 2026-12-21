@@ -114,6 +114,15 @@ export const TIMELINE: { period: Tr; title: Tr; org: string; text: Tr }[] = [
     },
   },
   {
+    period: { es: 'sept. 2026 — hoy', en: 'Sep 2026 — present' },
+    title: { es: 'Especialista FPGA', en: 'FPGA Specialist' },
+    org: 'Proyecto VRIN – UNSAAC (Fondos Canon, S/ 200 000)',
+    text: {
+      es: 'Evaluación de la condición hídrica de cultivos de café con imágenes multiespectrales procesadas en tiempo real en FPGA. Mi tesis forma parte del proyecto.',
+      en: 'Water-condition assessment of coffee farmland using multispectral images processed in real time on FPGA. My thesis is part of the project.',
+    },
+  },
+  {
     period: { es: 'en curso', en: 'ongoing' },
     title: { es: 'Investigador', en: 'Researcher' },
     org: 'LIECAR, UNSAAC',

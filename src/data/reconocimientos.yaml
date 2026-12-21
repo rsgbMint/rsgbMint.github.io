@@ -1,13 +1,12 @@
-# Concursos ganados, fondos, becas y menciones. Mientras la lista esté vacía ([]),
-# la página muestra "en preparación" y la portada oculta la tabla.
-#
-# Ejemplo (borra el [] y quita los # de las líneas):
-# - id: concurso-2025
-#   year: 2025
-#   title: Nombre del concurso
-#   org: Institución organizadora
-#   type: premio            # premio | financiamiento | beca | mención | otro
-#   result: 1.er puesto
-#   project: deteccion-plagas-maiz   # opcional: enlaza a un proyecto
-#   url: https://...
-[]
+# Concursos ganados, fondos concursables, becas y menciones.
+# Campos *_en: versión en inglés (opcional; si falta se usa el texto en español).
+- id: vrin-canon-2025-cafe-fpga
+  year: 2026
+  title: "Evaluación de la condición hídrica de terrenos agrícolas para la siembra de café en el distrito de Santa Teresa, provincia de La Convención, región Cusco, mediante el procesamiento digital de imágenes multiespectrales en tiempo real con FPGA"
+  title_en: "Assessment of the water condition of farmland for coffee planting in Santa Teresa (La Convención, Cusco) through real-time digital processing of multispectral images on FPGA"
+  org: VRIN – UNSAAC · Fondos Canon, Proyectos de Investigación 2025
+  org_en: VRIN – UNSAAC · Canon Funds, Research Projects 2025
+  type: financiamiento
+  result: S/ 200 000
+  note: Especialista FPGA del proyecto; mi tesis forma parte de él.
+  note_en: FPGA specialist in the project; my undergraduate thesis is part of it.

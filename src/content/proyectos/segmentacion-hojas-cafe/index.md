@@ -13,7 +13,7 @@ stamp: ARTÍCULO EN REVISIÓN
 org: LIECAR · UNSAAC
 role: Autor principal
 featured: true
-draft: true # ← cambia a false para publicarlo
+draft: false
 ---
 
 ## Resumen

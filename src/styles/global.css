@@ -118,7 +118,7 @@ table.dt tr.draft td { opacity: 0.6; }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li { margin: 0.25em 0; }
 .prose li::marker { color: var(--spot); }
-.prose img { margin: 1.6rem auto; border: 1px solid var(--ink); background: #fff; padding: 8px; box-shadow: 4px 4px 0 #1a1f2b22; }
+.prose img { max-height: 620px; width: auto; object-fit: contain; margin: 1.6rem auto; border: 1px solid var(--ink); background: #fff; padding: 8px; box-shadow: 4px 4px 0 #1a1f2b22; }
 .prose blockquote { margin: 1.5em 0; padding: 0.7em 1.1em; border-left: 3px solid var(--spot); background: var(--paper-2); }
 .prose blockquote p:last-child { margin: 0; }
 .prose table { border-collapse: collapse; margin: 1.5em 0; font-size: 15.5px; background: var(--paper-2); display: block; max-width: max-content; overflow-x: auto; }

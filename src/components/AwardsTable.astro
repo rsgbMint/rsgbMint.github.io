@@ -4,6 +4,7 @@ import { type Lang, t, tv, url } from '../i18n';
 interface Props { lang: Lang; items: CollectionEntry<'reconocimientos'>[]; more?: { href: string; label: string } }
 const { lang, items, more } = Astro.props;
 const T = t(lang);
+const en = lang === 'en';
 ---
 
 <table class="dt">
@@ -14,10 +15,11 @@ const T = t(lang);
       <tr>
         <td class="m">{r.year}</td>
         <td>
-          {r.url ? <a class="t" href={r.url} target="_blank" rel="noopener">{r.title}</a> : <b>{r.title}</b>}
+          {r.url ? <a class="t" href={r.url} target="_blank" rel="noopener">{en ? (r.title_en ?? r.title) : r.title}</a> : <b>{en ? (r.title_en ?? r.title) : r.title}</b>}
+          {(en ? (r.note_en ?? r.note) : r.note) && <span class="d">{en ? (r.note_en ?? r.note) : r.note}</span>}
           {r.project && <a class="d" href={url(lang, `/proyectos/${r.project.id}/`)}>{T.seeProject}</a>}
         </td>
-        <td data-l={T.grantedBy}>{r.org}</td>
+        <td data-l={T.grantedBy}>{en ? (r.org_en ?? r.org) : r.org}</td>
         <td class="m" data-l={T.type}>{tv(r.type, lang).toUpperCase()}</td>
         <td data-l={T.result}>{r.result ? <span class="stamp" style="margin:0">{r.result}</span> : '—'}</td>
       </tr>

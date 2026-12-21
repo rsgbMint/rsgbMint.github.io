@@ -9,6 +9,8 @@ import ApuntesTable from '../../components/ApuntesTable.astro';
 import ProductsTable from '../../components/ProductsTable.astro';
 import AwardsTable from '../../components/AwardsTable.astro';
 import PubsTable from '../../components/PubsTable.astro';
+import Galeria from '../../components/Galeria.astro';
+import { COMUNIDAD } from '../../data/galeria';
 import { PROFILE, ABOUT } from '../../config';
 import { getProjects, getApuntes } from '../../lib/projects';
 import { langPaths, langOf, t, pick, url } from '../../i18n';
@@ -64,6 +66,10 @@ const pubs = (await getCollection('publicaciones')).sort((a, b) => b.data.year -
   <section class="sec"><ProductsTable lang={lang} items={productos} note={T.madeInCusco} /></section>
   {premios.length > 0 && <section class="sec"><AwardsTable lang={lang} items={premios} more={{ href: url(lang, '/reconocimientos/'), label: T.allM }} /></section>}
   {pubs.length > 0 && <section class="sec"><PubsTable lang={lang} items={pubs} more={{ href: url(lang, '/publicaciones/'), label: T.allF }} /></section>}
+  <section class="sec">
+    <h2 class="rule">{T.community} <span class="note">{T.communityNote}</span></h2>
+    <Galeria lang={lang} items={COMUNIDAD} start={2} />
+  </section>
   {apuntes.length > 0 && (
     <section class="sec"><ApuntesTable lang={lang} items={apuntes} caption={T.recentNotes} note={T.fromScratch} more={{ href: url(lang, '/apuntes/'), label: T.allM }} /></section>
   )}
