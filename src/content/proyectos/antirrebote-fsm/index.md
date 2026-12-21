@@ -8,7 +8,7 @@ hdl: VHDL
 fpga: Gowin GW1NZ-1
 toolchain: [GHDL, Yosys, nextpnr, Apicula, openFPGALoader]
 tags: [FSM, Antirrebote, Sincronizador, Testbench]
-featured: true
+featured: false
 draft: false
 ---
 

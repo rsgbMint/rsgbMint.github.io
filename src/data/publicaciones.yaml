@@ -1,13 +1,9 @@
-# Tus artículos, ponencias y tesis. Mientras la lista esté vacía ([]),
-# la página muestra "en preparación" y la portada oculta la tabla.
-#
-# Ejemplo (borra el [] y quita los # de las líneas):
-# - id: ndvi-fpga-2025
-#   title: Cálculo de NDVI en tiempo real sobre FPGA de bajo costo
-#   authors: R. S. Gutierrez Benito, A. Coautor
-#   venue: Congreso Internacional de Ingeniería Electrónica (INTERCON)
-#   year: 2025
-#   type: congreso          # artículo | congreso | tesis | póster | otro
-#   doi: 10.1109/XXXX.2025.0000000
-#   pdf: /pdf/ndvi-fpga-2025.pdf
-[]
+# Tus artículos, ponencias y tesis. `status` marca lo que aún no está publicado
+# (bórralo y agrega `doi` cuando el artículo sea aceptado).
+- id: jrtip-2026-verificacion-fpga
+  title: "Permutation-Based Verification of Pixel-Synchronous FPGA Neural Classifiers: A Coffee Leaf Segmentation Case Study"
+  authors: R. S. Gutierrez-Benito, A. Quispe-Kquille, C. Palomino Peña, F. Palomino Quispe
+  venue: Journal of Real-Time Image Processing (Springer Nature)
+  year: 2026
+  type: artículo
+  status: EN REVISIÓN

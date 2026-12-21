@@ -22,6 +22,8 @@ const proyectos = defineCollection({
       repo: z.string().optional(),
       demo: z.string().optional(),
       stamp: z.string().optional(), // sello en la tabla, p. ej. "FINANCIADO", "1.er PUESTO"
+      org: z.string().optional(), // si se hizo dentro de una organización, p. ej. "FPGAeduDesign"
+      role: z.string().optional(), // tu rol en ese proyecto
       featured: z.boolean().default(false),
       draft: z.boolean().default(false), // visible en `npm run dev`, oculto al publicar
     }),
@@ -72,6 +74,7 @@ const publicaciones = defineCollection({
     doi: z.string().optional(),
     url: z.string().optional(),
     pdf: z.string().optional(),
+    status: z.string().optional(), // p. ej. "en revisión"; vacío cuando ya está publicada
   }),
 });
 

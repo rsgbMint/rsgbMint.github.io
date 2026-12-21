@@ -13,7 +13,7 @@ const { items, more } = Astro.props;
         <td class="m">{p.year}</td>
         <td><b>{p.title}</b><span class="d">{p.authors}</span></td>
         <td data-l="En"><i>{p.venue}</i></td>
-        <td class="m" data-l="Tipo">{p.type.toUpperCase()}</td>
+        <td class="m" data-l="Tipo">{p.type.toUpperCase()}{p.status && <span class="stamp" style="display:block;width:max-content;margin-top:6px">{p.status}</span>}</td>
         <td class="m" data-l="Enlaces">
           {p.doi && <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">DOI</a>}
           {p.url && <> · <a href={p.url} target="_blank" rel="noopener">web</a></>}
